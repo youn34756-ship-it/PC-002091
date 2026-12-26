@@ -1,0 +1,44 @@
+lean -j1 -o Frequencies.olean Frequencies.lean
+'BoxCount.factorPair' depends on axioms: [propext, Quot.sound]
+'BoxCount.zeroFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.divisorUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.sumEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.groupModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.overlapLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o Height.olean Height.lean
+'BoxCount.rowIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.compareRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.denominatorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.tailCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.shortLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o Schur.olean Schur.lean
+'BoxCount.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.weightedCauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.covarianceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o Integral.olean Integral.lean
+'BoxCount.kernelIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o Prefixes.olean Prefixes.lean
+'BoxCount.totalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.joinVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.maximalVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o Compression.olean Compression.lean
+'BoxCount.markovCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.listBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.unrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.noBadCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.rankSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o Assembly.olean Assembly.lean
+'BoxCount.byParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.boundedVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+python -I check.py
+DFT and diagonal agree for 81 samples
+Height tests passed at N = 2
+Height tests passed at N = 4
+Height tests passed at N = 8
+Schur bound passed on 25 signed frequency pairs
+All finite diagnostics passed.

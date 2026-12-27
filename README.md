@@ -15,7 +15,7 @@ lake build
 python -I submission/check.py
 ```
 
-The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
+The 43 audited statements use a common [Mathlib import module](submission/BoxImports.lean). The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
 
 | Lean module | Scope |
 |---|---|
@@ -26,6 +26,11 @@ The recorded run uses a fresh directory with the pinned dependency cache. Every 
 | [Prefixes](submission/Prefixes.lean) | Dyadic tree prefix bound and variance aggregation |
 | [Compression](submission/Compression.lean) | Counting, encoding by rank for a supplied enumeration, pointwise transfer and exponent margins |
 | [Assembly](submission/Assembly.lean) | Summation by parts, variation estimate and error combination |
+| [Descriptions](submission/Descriptions.lean) | Exact count of binary words through the cutoff, geometric cost |
+| [Avoidance](submission/Avoidance.lean) | Full Lebesgue measure for the approximation condition for any fixed decoder |
+| [DyadicCodes](submission/DyadicCodes.lean) | Half-open cell selection and rank represented by a fixed prefix and padded bits |
+| [RankMargin](submission/RankMargin.lean) | Exact integer bit budget, including fixed overhead |
+| [Pointwise](submission/Pointwise.lean) | Eventual pointwise estimate for scores given the decoder, list-size and approximation hypotheses |
 
 Lean verifies these components. The analytic and computational arguments that connect them, including Fourier and Poisson summation, the measurable bad sets, their effective enumeration, the coding model and the final asymptotic theorem, are in the written proof. There is no official automatic checker for this expert problem.
 

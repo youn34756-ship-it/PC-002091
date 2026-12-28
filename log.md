@@ -61,3 +61,9 @@ open BoxCount
 ```
 
 The last call tests the empty box. Neither these examples nor the finite diagnostics enumerate a physically large grid. The uniform error and escape results are theorems. No public posting was made.
+
+## 2026-12-28, 02:06–02:48 UTC
+
+Continued PC-2091 under (G) after reviewing the expert package and existing arguments. Used local pinned dependencies. Developed the discrete transform, sharp cutoff bounds, Schwartz transfer, Fourier inversion and the two-sided integration estimates. Replaced multidimensional Poisson summation by a unit-cell quadrature argument, then used it for the central lattice sum and every sign graph. Proved the truncated formula for real M and L. Proved decay of the continuous integral by a shift reversing the phase of the correlation. The counting appendix records the remaining density problem.
+
+The direct Lean log was extended in three stages. Checked 553 of 553 theorem reports across 173 modules. The dependency sets are contained in propext, Classical.choice and Quot.sound. A second build used a new Lake directory for 165 modules and added the eight correlation modules, finishing 3412 jobs without warnings. Both finite Python runs passed. The official status and public indexes showed no matching submission or result at the check. The repository remains private pending a complete proof and review.

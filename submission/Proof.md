@@ -318,4 +318,35 @@ $$
   \le C_x(1+M^{d-2-1/5}/L).
 $$
 
-**escapeForRatios** also proves this for almost every positive ratio vector, simultaneously for every $b>0$. These statements address the companion estimate. The time-bounded machine simulation for (R) and the transfer from (5) to the Schwartz-weighted count still require formal proofs. The argument for the count in Sections 6 onward remains a written candidate.
+**escapeForRatios** also proves this for almost every positive ratio vector, simultaneously for every $b>0$. These statements address the companion estimate.
+
+## Appendix: Truncated counting formula in Lean
+
+This appendix uses (G) throughout. Set $n=d-2$, $b=x_d$, $y=(1,x_1/b,\ldots,x_{d-1}/b)$ and $\phi(s)=\psi(bs)$. In the code each coordinate stores a pair of real or integer entries. The distinguished coordinate is placed first. Relabel the arguments of $F$ the same way. Write $J(s)=\int F(z)e(sQ_y(z))\,dz$ and $D(F)=\sum_\sigma\int F(u,\sigma u)\,du$. In [physicalCount](PhysicalCount.lean) all positive coefficients, both Schwartz weights, and all sufficiently large real $M$ are quantified. For each such $M$ there is a common $a>0$ with $M^{9/10}/2\le M^2a$ and $a\le M^{-21/20}$ such that simultaneously for every real $1\le L\le M^n$,
+
+$$
+\left| S - \psi(0) M^d D(F)
+ - \frac{M^{d+n}}{L} \int_{-M^2a}^{M^2a}
+       \widehat\phi(s/(M^2 L))J(s)\,ds \right|
+ \le C \frac{M^d}{L}M^{n-1/5}.
+$$
+
+The theorem requires only the positive coefficients, dimension bound and (G). The finite cutoff in the displayed main term matters. This is an intermediate result.
+
+### From finite tests to the real line
+
+[schwartzPrimitive](SchwartzPrimitive.lean) proves (6). The Lean argument replaces the smooth cutoff by sharp truncation. Extend the clipped array by zero on the lattice. In the supremum norm the difference from the full array is smaller than any prescribed negative power of $N$. Applying $k$ forward differences costs at most $2^k$ on this error. For the full array use $k$ applications of the mean value estimate, giving $O(M^{-k})$. Translation of the finite-support sum implements multiplication by the corresponding power of the character difference. The high-frequency bound follows on choosing $k$ large enough to absorb the grid size, enlarged support, and integration time. The low modes use exact discrete inversion, the factorized diagonal and simultaneous control of the primitives. A summable product majorant controls the omitted infinite tails.
+
+[countCentered](CenteredCount.lean) uses Fourier inversion on the line and absolute integrability to exchange the lattice sum and integral. On both intermediate intervals [primitiveWeight](PartialIntegration.lean) bounds the weighted integral by the primitive bound times a uniform bound on the endpoint and total variation. Beyond the upper cutoff we pay for the crude polynomial sample bound with a finite Schwartz moment. The short central overlap with the subtracted diagonal is controlled by counting zero modes inside the grid and estimating the outside by rapid decay. These steps yield [countReduction](CountReduction.lean).
+
+### Quadrature and sign graphs
+
+[quadrature](Quadrature.lean) gives a direct alternative to the Poisson argument. For a unit-volume tiling, average the translated samples over a tile to obtain the integral. The discrepancy is bounded by the supremum of the sums of first differences over tile shifts. The integral of a difference vanishes, so this bound can be iterated using independent shifts. For the rescaled function $F(z)e(sQ_y(z))$ each difference costs at most a constant times $(1+|s|)/M$ in a rapidly decreasing envelope. Differentiating the phase introduces a linear form, which preserves Schwartz decay of the amplitude. The lattice sum of the envelope is bounded by comparison with its integrals over translated tiles. This gives [centralTheta](CentralTheta.lean) with an arbitrary negative power error on $|t|\le M^{-21/20}$.
+
+[signAsymptotic](SignAsymptotic.lean) assigns the positive sign to a zero entry. This partitions the diagonal exactly. Dropping this convention costs at most the sum over all coordinate slices with a zero, bounded by $O(M^{d-1})$ with the lower-dimensional envelope. Apply the first-order quadrature bound on each complete graph. This proves the stated $D(F)$ contribution with the required accuracy.
+
+### Oscillatory decay and remaining work
+
+[oscillatoryDecay](OscillatoryDecay.lean) proves $|J(s)|^2 |s|^{2d}\le C$ for every nonzero $s$. For $H=F e(sQ_y)$, write the squared modulus as the integral in $v$ of $\int \overline{H(x)} H(x+v)\,dx$. Let $R(v)=\sum y_i(v_{i,1}^2+v_{i,2}^2)$. Translating $x$ by $(v_{i,1},-v_{i,2})_i/(4sR(v))$ flips the phase of this correlation. Each application replaces the amplitude by a difference and divides by $-2$. Uniform integrable bounds on the differenced amplitudes give arbitrary inverse powers of $|s|\|v\|$ when the shift is small. In the remaining region use absolute integration. Integrating the resulting envelope at $sv$ gives the bound.
+
+The outstanding steps in Lean are to remove the cutoff and replace the Fourier weight by its value at zero with the stated uniform error, then identify $\int J$ with the cone density, including the vertex and the surface normalization. The time-limited decoder of (R) remains separate from (G).

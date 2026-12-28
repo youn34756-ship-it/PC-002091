@@ -8,7 +8,7 @@ Condition (R) excludes simultaneous approximations within 1/q from a precisely s
 
 ## Formal result
 
-The [arithmetic appendix](submission/Proof.md#appendix-an-explicit-arithmetic-alternative-and-the-escape-estimate) specifies an alternative condition (G) by finite integer and rational computations. [rectangularEscape](submission/RationalCondition.lean) proves the companion estimate in Lean under (G). The condition has full measure. [escapeForRatios](submission/EscapeTheorem.lean) gives the metric version. The full counting theorem remains a written candidate.
+The [arithmetic appendix](submission/Proof.md#appendix-an-explicit-arithmetic-alternative-and-the-escape-estimate) specifies an alternative condition (G) by finite integer and rational computations. [rectangularEscape](submission/RationalCondition.lean) proves the companion estimate in Lean under (G). The condition has full measure. [escapeForRatios](submission/EscapeTheorem.lean) gives the metric version. [physicalCount](submission/PhysicalCount.lean) proves the count with the full sign contribution and a truncated oscillatory integral for the volume term. The identification of its limiting coefficient with the stated surface integral is still a written argument.
 
 ## Verification
 
@@ -19,7 +19,7 @@ lake build
 python -I submission/check.py
 ```
 
-There are 359 audited theorems across 110 Lean modules, including the import modules. The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
+There are 553 audited theorems across 173 Lean modules, including the import modules. The direct log includes successive extensions of the isolated build. A separate Lake build started in a fresh directory with the pinned dependency cache and was extended by the final eight modules. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
 
 | Lean module | Scope |
 |---|---|
@@ -48,8 +48,14 @@ There are 359 audited theorems across 110 Lean modules, including the import mod
 | [Evaluator](submission/Evaluator.lean) and [ArithmeticRanks](submission/ArithmeticRanks.lean) | Executable rational scores, direct rank access and all real endpoints |
 | [FlowRows](submission/FlowRows.lean) and [EscapeIntegral](submission/EscapeIntegral.lean) | Actual shortest physical rows and the integral over both signs |
 | [RationalCondition](submission/RationalCondition.lean) | Full measure of (G) and the companion estimate under this arithmetic condition |
+| [SchwartzPrimitive](submission/SchwartzPrimitive.lean) | Uniform centered primitive for arbitrary Schwartz weights under (G) |
+| [CountReduction](submission/CountReduction.lean) | Fourier inversion, tail, integration by parts and overlap with the center |
+| [Quadrature](submission/Quadrature.lean) and [CentralTheta](submission/CentralTheta.lean) | High-order quadrature by repeated translation of the unit cell |
+| [SignAsymptotic](submission/SignAsymptotic.lean) | Full sign-graph integrals, counting the common lattice sites just once |
+| [PhysicalCount](submission/PhysicalCount.lean) | Real scales, original coefficients and weights, volume integral at a finite cutoff |
+| [OscillatoryDecay](submission/OscillatoryDecay.lean) | Power decay by differencing the autocorrelation integral |
 
-The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The remaining obligations include the time-bounded simulation for (R), the transfer to general weights, Poisson summation and the final counting asymptotic. There is no official automatic checker for this expert problem.
+The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The [counting appendix](submission/Proof.md#appendix-truncated-counting-formula-in-lean) specifies the exact error and outstanding density argument. The time-bounded simulation for (R) is a separate open formalization task. There is no official automatic checker for this expert problem.
 
 ## References and tools
 

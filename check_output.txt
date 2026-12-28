@@ -335,6 +335,16 @@ lean -j4 -o EndpointCost.olean EndpointCost.lean
 lean -j4 -o AllEndpoints.olean AllEndpoints.lean
 'BoxCount.nearestTime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoxCount.allEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o IntegerThreshold.olean IntegerThreshold.lean
+'BoxCount.fourthRootCeil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.thresholdExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o Enumeration.olean Enumeration.lean
+'BoxCount.orderedSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.markMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.exactEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.enumeratedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+[1, 4, 12, 39, 128, 431]
+[[0, 0, 1], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]]
 DFT and diagonal agree for 81 samples
 Height tests passed at N = 2
 Height tests passed at N = 4

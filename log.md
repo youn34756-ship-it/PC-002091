@@ -25,3 +25,17 @@ UTC, 26 December 2026. [Technical trace](trace/tools.jsonl) consists of selected
 - Counted a larger finite family allowing independent reversals. Derived the volume tail, packing, grid variation, and extension to arbitrary endpoints. Corrected a collision with an earlier cutoff definition and the coercions used in the grid length proof.
 - In separate fresh directories, replayed the modules in order with lean -j4 -o NAME.olean NAME.lean, and ran lake build with the pinned Mathlib cache (3317 jobs). The runs finished without warnings. All 258 theorem names matched their reports. The only dependencies on axioms were from propext, Classical.choice and Quot.sound. Both runs of python3 -I check.py passed the finite diagnostics. The retained technical trace includes selected proof edits, compiler responses and the final direct run.
 - The transfer still requires an accurate rational evaluator, exact enumeration and a decoder reading the ranks within the prescribed budget. No formal end-to-end count or escape estimate yet. The manuscript appendix describes the new argument and its limits. Kept private.
+
+## 28 December 2026, 00:49–00:51 UTC
+
+- Proved the fourth-root identity for the integer threshold. Implemented the filtered enumeration in Lean. Sorting directly through the Pi lexicographic order failed to compile because the instance was noncomputable. Sorting by the injective coordinate list gives an executable comparison. Proved exact membership and absence of duplicates and incorporated this construction into enumeratedEndpoints.
+- Extended both isolated builds by two modules. Lake completed 3319 jobs. The direct run audited 264 of 264 theorems with the same three standard axioms permitted. The finite diagnostics passed. To replay the two extra evaluations, put the following in Exercise.lean in the project root and run lake env lean Exercise.lean after lake build.
+
+```lean
+import Enumeration
+open BoxCount
+#eval (List.range 6).map (thresholdInt 2)
+#eval (markList (n:=2) 1 (fun _ p => (p 0+p 2:ℤ)) 1).map List.ofFn
+```
+
+The toy evaluator checks ordering and threshold inclusion only. The uniform numerical error bound and machine implementation remain open.

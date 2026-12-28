@@ -15,7 +15,7 @@ lake build
 python -I submission/check.py
 ```
 
-There are 258 audited theorems in the 79 Lean modules, including the import modules. The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
+There are 264 audited theorems across 81 Lean modules, including the import modules. The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
 
 | Lean module | Scope |
 |---|---|
@@ -38,8 +38,9 @@ There are 258 audited theorems in the 79 Lean modules, including the import modu
 | [DyadicTail](submission/DyadicTail.lean) and [BadCount](submission/BadCount.lean) | Exceptional volume over all products and packing of the bad cells |
 | [GridStability](submission/GridStability.lean) | Uniform control of the score when moving by one mesh unit |
 | [AllEndpoints](submission/AllEndpoints.lean) | Pointwise test bounds up to every real endpoint conditional on the rational algorithm and decoder |
+| [Enumeration](submission/Enumeration.lean) | Executable lexicographic enumeration given a rational score evaluator, with an exact integer cutoff and rank-transfer theorem |
 
-The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The remaining obligations include the numerical algorithm, enumeration and decoding within the time budget, the transfer to general weights, Poisson summation and the final counting and escape estimates. There is no official automatic checker for this expert problem.
+The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The remaining obligations include the numerical algorithm and the time-bounded implementation of enumeration and decoding, the transfer to general weights, Poisson summation and the final counting and escape estimates. There is no official automatic checker for this expert problem.
 
 ## References and tools
 

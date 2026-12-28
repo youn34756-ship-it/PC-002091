@@ -15,7 +15,7 @@ lake build
 python -I submission/check.py
 ```
 
-The 43 audited statements use a common [Mathlib import module](submission/BoxImports.lean). The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
+There are 258 audited theorems in the 79 Lean modules, including the import modules. The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
 
 | Lean module | Scope |
 |---|---|
@@ -31,8 +31,15 @@ The 43 audited statements use a common [Mathlib import module](submission/BoxImp
 | [DyadicCodes](submission/DyadicCodes.lean) | Half-open cell selection and rank represented by a fixed prefix and padded bits |
 | [RankMargin](submission/RankMargin.lean) | Exact integer bit budget, including fixed overhead |
 | [Pointwise](submission/Pointwise.lean) | Eventual pointwise estimate for scores given the decoder, list-size and approximation hypotheses |
+| [PeriodicEstimates](submission/PeriodicEstimates.lean) | Uniform periodic bounds for both tests and their time reversals |
+| [Shortest](submission/Shortest.lean) and [HeightMoments](submission/HeightMoments.lean) | Realization by a lattice row, tail and moment estimates |
+| [OneRatio](submission/OneRatio.lean) | Fourier expansion and the integrated bound for a centered factor |
+| [TwoRanges](submission/TwoRanges.lean) | Lebesgue cube bounds for early times, interval variance and the mesh prefix majorant |
+| [DyadicTail](submission/DyadicTail.lean) and [BadCount](submission/BadCount.lean) | Exceptional volume over all products and packing of the bad cells |
+| [GridStability](submission/GridStability.lean) | Uniform control of the score when moving by one mesh unit |
+| [AllEndpoints](submission/AllEndpoints.lean) | Pointwise test bounds up to every real endpoint conditional on the rational algorithm and decoder |
 
-Lean verifies these components. The analytic and computational arguments that connect them, including Fourier and Poisson summation, the measurable bad sets, their effective enumeration, the coding model and the final asymptotic theorem, are in the written proof. There is no official automatic checker for this expert problem.
+The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The remaining obligations include the numerical algorithm, enumeration and decoding within the time budget, the transfer to general weights, Poisson summation and the final counting and escape estimates. There is no official automatic checker for this expert problem.
 
 ## References and tools
 

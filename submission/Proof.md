@@ -253,3 +253,36 @@ The reciprocal factors from $\widehat\phi(0)=x_d^{-1}\int\psi$ and $\nabla Q_y=x
 On $t_0<|t|\le U$ subtract $a$ and integrate by parts using (6). The endpoint bounds and total variation of $\widehat\phi(\pm t/L)$ are bounded independently of $L$. Thus the centered integral before multiplication by $M^d/L$ is $O(M^{d-2-1/5})$. For $|t|>U$, use $|\Theta(t)|\ll M^d$ and $U/L\gg_d M^{1/10}$, giving arbitrary power decay by the Schwartz tail. Restoring the constant $a$ on the whole line contributes $M^d a\phi(0)$, with the central overlap bounded by $O(M^d t_0/L)$.
 
 Finally each sign graph has weighted sum $M^d\int F(u,\sigma u)\,du+O_F(M^{d-1})$ by the Riemann sum estimate. Graph overlaps require a coordinate zero and have total absolute weight $O_F(M^{d-1})$ by rapid decay. This gives the asserted sign term, since $\phi(0)=\psi(0)$. All errors fit the stated bound throughout the range of $L$. $\square$
+
+## Appendix. Lebesgue measure proof of the two time estimates in Lean
+
+Here is a second route to (2)–(5). It works directly with Lebesgue measure on $(0,A]^{d-1}$, for any fixed $A>0$. One can enlarge $A$ to cover the required box. Endpoint faces have zero volume. The quantitative conclusions for the marked cells use only this measure. The proof of (3) below avoids introducing a smooth density.
+
+In the Lean files let $n=d-2$. Put $B=C_\delta N^{3\delta}(1+\log N)$ with a sufficiently large constant. The file **PeriodicEstimates** bounds both the mean square of each test and the square of its weighted Fourier sum by $B$. In the lattice argument the event is the strict superlevel set. The proof estimates the increments in the integrals of capped powers between successive dyadic caps. A half-period phase shift bounds a nonzero Fourier coefficient by $\mathrm{Lip}(f)/(4|j|)$. With the uniform Lipschitz bound $O(N^4)$, a split at $\lceil N^8\rceil$ suffices. Since $1+\log N\le(1+1/\delta)N^\delta$, we have $B^d\ll_d N^{1/250}$.
+
+Let $I=[a,b]$, $T=b-a>0$, and $G(y)=\int_I e(yt)g(t)\,dt$ for continuous complex $g$. Bessel's inequality applied on $I$ to the modulated function gives
+
+$$
+\sum_{j=0}^{K-1}|G(y+j/T)|^2\le T\int_I |g|^2.
+$$
+
+Integrate $y$ over any interval of length $1/T$. The adjacent translates cover an interval of length $K/T$, so the integral of $|G|^2$ on every bounded interval is at most $\int_I|g|^2$. In particular, for $j\ne0$,
+
+$$
+\int_0^A |G(jr)|^2\,dr\le |j|^{-1}\int_I |g|^2.
+$$
+
+For a periodic Lipschitz function $f$ with coefficients $c_j$, Parseval applied to $f(\cdot+h)-f$ bounds $\sum j^2|c_j|^2$ on every finite set by a common constant. Choose $h>0$ with $|jh|\le 1/2$ on that set and use $|e(jh)-1|\ge4|jh|$. Thus $\sum |c_j|<\infty$ by Cauchy–Schwarz. The Fourier expansion holds pointwise. Applying weighted Cauchy–Schwarz to the finite sums of $c_jG(jr)$ and passing to the limit by dominated convergence proves **oneRatio**
+
+$$
+\int_0^A\left|\int_I(f(tr)-c_0)g(t)\,dt\right|^2dr
+ \le\left(\sum_{j\ne0}\frac{|c_j|}{\sqrt{|j|}}\right)^2\int_I |g|^2 .
+$$
+
+In the induction for $a\ge1$ take $g$ to be the remaining product. Each other variable ratio costs at most $(A+1)B$ in squared norm and the last factor costs $(T+1)B$ on $I$. Removing one factor leaves its mean times the deviation for the remaining product. The case with no ratios reduces to an interval shorter than one after removing complete periods. For $T\le1$ apply Cauchy–Schwarz directly in time. Together these estimates give the variance bound $6TB(8(A+1)B)^{d-1}$ in **CubeVariance**.
+
+For $0<a\le1$, write $J(a,b)=\int_{(0,A]^{d-1}}\int_a^b|P|$. On $[a,b]$ with $b\le2a$ use $(A+1/a)B$ for each ratio, then Cauchy–Schwarz in time and space. This gives $J(a,b)^2\le2[A(A+1)]^{d-1}B^d a^{-n}$. Splitting at $2a$ and applying $(x+y)^2\le2x^2+2y^2$ proves the same bound with constant 8 for $J(a,1)^2$ since $2^{-n}\le1/4$. The file **TwoRanges** combines these results with the binary tree estimate for all mesh prefixes, including both endpoints.
+
+**TestCodes** even allows mixed products with independent reversals. Their number is at most $20^d N^{3/500}$. At level $E/2$ each individual exceptional set has volume $O_{d,A}(N^{-3/5})$, using a bound $O_d(N^{1/4})$ on the number of tree levels. The union therefore satisfies (4). **DyadicTail** gives the bound with the integer factor $2^{\lfloor\ell/2\rfloor}$ needed by the rank calculation. **CellSize** uses disjoint cells open on the left and closed on the right to count volume. For pointwise selection the floor still selects the lower corner, including points on a face. Both distance bounds hold separately. **GridStability** bounds the resulting score change by one for all large scales.
+
+**AllEndpoints** proves the estimates of (5) for every coded product and all real endpoints under three additional implementation hypotheses. The rational score routine has error at most one on the grid, the list enumerates exactly the marked points without repetition, and the decoder reads that list by rank. These obligations, in particular the time bound, have yet to be discharged in Lean. The formalization also stops short of the subsequent Schwartz-weight argument and the two conclusions of the problem.

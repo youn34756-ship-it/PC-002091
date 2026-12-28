@@ -2,24 +2,31 @@
 
 **Full solution candidate for expert review.** For every dimension d ≥ 4, a sufficient rational approximation condition yields the volume and sign-symmetry terms with error O(M^(2d−2−1/5)/L) up to L = M^(d−2). The same condition gives the requested product-height bound for β = 1 + 1/(1000d), η = θ = 1/20 and τ = 1/5.
 
-[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091) · [Proof and condition (R)](submission/Proof.md) · [Verification log](check_output.txt) · [Development](log.md) · [Technical trace](trace/tools.jsonl)
+[Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091) · [Proof and condition (G)](submission/Proof.md) · [Main theorem](submission/PC2091.lean) · [Expanded definitions](statement.txt) · [Development](log.md) · [Technical trace](trace/tools.jsonl)
 
-Condition (R) excludes simultaneous approximations within 1/q from a precisely specified list of rationals with short time-bounded descriptions. The exception has Hausdorff codimension at least 1/(1000d). Section 1 gives an algorithm constructing computable examples. The condition excludes algebraic ratios among the normalized coordinates and costs far too much to test at large scales. The argument does not establish sufficiency of ordinary bad approximability.
+At each scale the forbidden numerators for simultaneous dyadic approximation are computed by a fixed rational algorithm. The lists are independent of the weights and the particular real ratios under test. Their construction uses rational versions of periodic exponential sums and a lattice test. The hypothesis holds for almost all ratios, with exceptional Hausdorff dimension at most d−1−1/(1000d). Testing the lists in large dimensions or at large scales is impractical. No assertion is made for every badly approximable ratio vector.
 
 ## Formal result
 
-The [arithmetic appendix](submission/Proof.md#appendix-an-explicit-arithmetic-alternative-and-the-escape-estimate) specifies an alternative condition (G) by finite integer and rational computations. [rectangularEscape](submission/RationalCondition.lean) proves the companion estimate in Lean under (G). The condition has full measure. [escapeForRatios](submission/EscapeTheorem.lean) gives the metric version. [physicalCount](submission/PhysicalCount.lean) proves the count with the full sign contribution and a truncated oscillatory integral for the volume term. The identification of its limiting coefficient with the stated surface integral is still a written argument.
+[BoxCount.pc2091](submission/PC2091.lean) assumes d = n+2 with n ≥ 2, positive coefficients and [condition (G)](submission/RationalCondition.lean). The distinguished coefficient b is placed first in the code and last in the main written argument. Every coordinate stores the pair of entries from the two vectors. The result includes both estimates, convergence of the sums and main terms, and the critical little-o remainder. [BoxCount.pc2091AlmostEverywhere](submission/PC2091.lean) quantifies over all positive rescalings and all complex Schwartz weights after choosing the ratios outside a null set. [arithmeticDimension](submission/ArithmeticDimension.lean) proves the dimension bound.
 
-## Verification
+To obtain the volume constant, the proof takes two limits of the same smoothed tube integral. Disjoint graphs over rotated coordinates cover the cone except for a set of zero surface measure including the vertex. The Euclidean surface element is defined in charts. Its weight is verified against the determinant of the Gram matrix of the chart derivatives. The lattice height is checked against the row norm of the actual matrix product.
 
-Use Lean 4.35.0 with Mathlib pinned by lakefile.toml, and Python 3.10 or newer.
+## Reproduce
+
+Use Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 with the included manifest. Run from the project root. Python 3.10 or later suffices for the auxiliary checks.
 
 ```sh
-lake build
-python -I submission/check.py
+lake build > replay.txt 2>&1
+lake env lean Inspect.lean
+python3 -I submission/check.py
+python3 -I audit.py replay.txt
+python3 -I audit.py
 ```
 
-There are 553 audited theorems across 173 Lean modules, including the import modules. The direct log includes successive extensions of the isolated build. A separate Lake build started in a fresh directory with the pinned dependency cache and was extended by the final eight modules. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
+Start with a fresh project build directory. The audit checks theorem names and permitted axiom reports, and reads both saved logs by default. The [direct Lean log](check_output.txt) gives the module order and the finite evaluations reproduced in [log.md](log.md). The independent [Lake log](lake_output.txt) starts from a second empty project directory. Both builds use the same pinned dependency cache. Each covered all 214 modules and 675 theorem reports. The finite Python diagnostics check small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. The formal conclusions come from the Lean proofs. This V6 problem has no official checking program and requires expert review.
+
+## Guide to the proof
 
 | Lean module | Scope |
 |---|---|
@@ -54,8 +61,14 @@ There are 553 audited theorems across 173 Lean modules, including the import mod
 | [SignAsymptotic](submission/SignAsymptotic.lean) | Full sign-graph integrals, counting the common lattice sites just once |
 | [PhysicalCount](submission/PhysicalCount.lean) | Real scales, original coefficients and weights, volume integral at a finite cutoff |
 | [OscillatoryDecay](submission/OscillatoryDecay.lean) | Power decay by differencing the autocorrelation integral |
+| [InfiniteExpansion](submission/InfiniteExpansion.lean) | Removal of the cutoff, both physical scale factors and uniform error |
+| [ConeIntegral](submission/ConeIntegral.lean) | Identification by fiber integration over two wedges |
+| [AreaIntegral](submission/AreaIntegral.lean) and [SurfaceSupport](submission/SurfaceSupport.lean) | Surface normalization, integrability, exceptional null set and geometry |
+| [ArithmeticDimension](submission/ArithmeticDimension.lean) | Hausdorff dimension of the exceptional ratios |
+| [BoxOrbit](submission/BoxOrbit.lean) | Matrix product, determinant and shortest nonzero row |
+| [CriticalConstant](submission/CriticalConstant.lean) and [PC2091](submission/PC2091.lean) | Both leading coefficients, power saving, little-o limit and full theorem |
 
-The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The [counting appendix](submission/Proof.md#appendix-truncated-counting-formula-in-lean) specifies the exact error and outstanding density argument. The time-bounded simulation for (R) is a separate open formalization task. There is no official automatic checker for this expert problem.
+Appendices A–C of the [manuscript](submission/Proof.md) detail the analytical estimates used by Lean, the exact rational arithmetic and the surface density. The log retains earlier experiments with a different restriction (R). The submission and its formal claims use (G) throughout.
 
 ## References and tools
 

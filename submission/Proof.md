@@ -1,25 +1,21 @@
-# Critical windows for rectangular boxes via rational approximation with bounded descriptions
+# Critical windows for rectangular boxes under a simultaneous dyadic approximation condition
 
 ## 1. Statement
 
-Use the form $Q$ of [PC-2091](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091). Thus $Q(u,v)=\sum_{j=1}^d x_j(u_j^2-v_j^2)$, with $x_j>0$. Put $D=d-1$, $r=(x_j/x_d)_{j<d}$ and $y=(r,1)$. The following is a sufficient Diophantine condition. It restricts which simultaneous rational approximants must be avoided by the description lengths of their integer data. It uses neither a spectral statistic nor a lattice height.
+Use the form $Q$ of [PC-2091](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091). Thus $Q(u,v)=\sum_{j=1}^d x_j(u_j^2-v_j^2)$, with $x_j>0$. Put $D=d-1$, $r=(x_j/x_d)_{j<d}$ and $y=(r,1)$. Fix $\delta=1/(1000d)$. We give an explicit sufficient Diophantine condition (G) on $r$. Its lists of forbidden numerators depend only on the dimension, box bound and scale. They use finite integer and rational operations. The test of $r$ against these lists uses only simultaneous approximation inequalities.
 
-Fix $\delta=1/(1000d)$. At each integer $k\ge1$ make a finite list of rational vectors as follows.
+Write $n=d-2$, $D=n+1$ and $B=100(n+2)$. For positive integers $A$ and $k$, put $\ell=\lfloor k/B\rfloor$. List the vectors of integers $0\le p_i<A2^k$ in lexicographic order, retaining those for which **scoresQ** at $(n,\ell,p)$ is at least **thresholdInt** at $(n,\ell)$. Retain only the first $2^{\lfloor(D-\delta)k\rfloor}$ survivors, or all of them if fewer survive. Call this list $\mathcal P_{n,A,k}$. To be precise, even away from multiples of $B$, the evaluation argument is $p/2^{B\ell}$. Only multiples of $B$ are used for the pointwise estimates.
 
-* Allow every binary description of length at most $\lfloor(D-\delta)k\rfloor$. Interpret it as a self-delimiting machine code followed by arbitrary input bits. Run that deterministic machine with these bits and $k$ in binary on separate input tapes for at most $2^{k^2}$ steps.
-* Retain outputs consisting of signed binary integers $(p_1,\ldots,p_D,q)$ with $2^k\le q<2^{k+1}$, represented by the point $p/q$. Reduction of fractions is unnecessary.
-
-Any fixed standard effective coding works. For definiteness use deterministic multitape Turing machines, a finite binary table specifying the tape count, states, alphabet, initial and halting states and transitions in lexicographic order, natural numbers coded as unary bit-length followed by the ordinary binary digits, then raw input after the table. Invalid codes are ignored. Use a sign bit and the same integer magnitude code on output. Only the existence of a constant-length header for each fixed algorithm and the count of bit strings matter.
-
-**Condition (R).** For all sufficiently large $k$, every retained point satisfies
+**Condition (G).** For each positive integer $A$ and every sufficiently large $k$ depending on $A$, require
 
 $$
-\max_{j<d}|r_j-p_j/q|\ \ge\ 1/q.
+  \forall p\in\mathcal P_{n,A,k},\qquad
+  \max_i |2^k r_i-p_i|\ \ge 1.
 $$
 
-This is a restricted-denominator-and-numerator approximation condition, stronger than ordinary finite Diophantine type. It imposes finitely specified rational inequalities at each scale. The computational cutoff makes the list decidable. Testing large scales is exceedingly expensive.
+Here **thresholdInt** is $\lceil (2^\ell)^{n-1/4}\rceil$. Appendix B specifies **scoresQ** completely. The lists are designed using rational models of the periodic tests below. They do not use $F$, $\psi$, the spectrum of the box to be tested, or an oracle for a real integral. The condition is costly to test even at a single scale. No claim is made that a familiar finite-type hypothesis suffices.
 
-**Theorem.** For every $d\ge4$ and every $r$ satisfying (R), for arbitrary fixed Schwartz weights on $\mathbb R^{2d}$ and $\mathbb R$, uniformly for real $1\le L\le M^{d-2}$,
+**Theorem.** For every $d\ge4$ and every $r$ satisfying (G), for arbitrary fixed Schwartz weights on $\mathbb R^{2d}$ and $\mathbb R$, uniformly for real $1\le L\le M^{d-2}$,
 
 $$
 \begin{aligned}
@@ -45,13 +41,11 @@ with $\beta=1+\delta$, $\eta=1/20$. In particular the count error at mean spacin
 
 ### Scope of the hypothesis
 
-At scale $k$ the open forbidden cubes number at most $2^{1+(D-\delta)k}$ and have side at most $2^{1-k}$. The limsup therefore has Hausdorff dimension at most $D-\delta$ by summing the powers of their diameters. In particular (R) holds on a set of full measure. There are also computable examples in every open positive box. Start with a closed rational cube in the box and choose a starting scale making the sum of the forbidden volumes less than half its volume. In any rational subcube the remaining measure is computable to arbitrary accuracy by finite rational unions and the geometric tail. At every bisection search all children concurrently until one has certified positive remaining measure. Nested closed children converge to a computable point avoiding all the open cubes from the starting scale on.
-
-To see a classical consequence, take two distinct coordinates of $y$. If $|y_i/y_j-a/b|<b^{-4}$ for arbitrarily large positive $b$, take $k=\lfloor 3\log_2 b\rfloor$. Encode $a,b$ in $2\log_2 b+O(\log k)$ bits and all but one of the $D$ variable coordinates to $k+C$ fractional bits for a fixed sufficiently large $C$. Omit the numerator coordinate if variable, otherwise the denominator coordinate. Multiplication or division reconstructs the omitted coordinate to within $2^{-k}/4$ for large $b$, since the ratios are fixed and positive. Rounding all reconstructed values to the $2^{-k}$ grid contradicts (R) with $q=2^k$. Thus each ratio has a lower bound $\gg_y b^{-4}$. The proof below uses the stronger joint restriction. For instance even one algebraic coordinate of $r$ can be reconstructed cheaply by polynomial root isolation in a fixed isolating interval, so such examples are excluded. No implication from ordinary bad approximability to (R) is claimed.
+For fixed $A,k$, the open forbidden cubes number at most $2^{(D-\delta)k}$ and have diameter $2^{1-k}$ in the sup metric. For $s>D-\delta$ their total $s$-cost over $k\ge K$ tends to zero by a geometric series. For each $A$ this covers the set failing the eventual exclusion. A countable union over $A$ proves that the exceptional set has Hausdorff dimension at most $D-\delta$. In particular (G) holds almost everywhere. The same ratios work simultaneously for every positive $x_d$ and all pairs of Schwartz weights. See [arithmeticDimension](ArithmeticDimension.lean) and [pc2091AlmostEverywhere](PC2091.lean).
 
 ### Context
 
-[Kim, Marklof and Welsh](https://arxiv.org/abs/2601.03209) treat dimension three under classical arithmetic conditions. Their Sections 1 and 3 motivate the two terms, height and small-time split. [Blomer and Li](https://arxiv.org/abs/2211.02469) study correlations for random diagonal forms. Almost-everywhere Poisson statistics have substantial precedent. The point here is the explicit sufficient condition for **both** estimates, with uniform power savings. The argument uses a two-time estimate with one independently averaged ratio, then encodes exceptional rational cells by rank.
+[Kim, Marklof and Welsh](https://arxiv.org/abs/2601.03209) treat dimension three under classical arithmetic conditions. Their analysis motivates the two terms, height and small-time split. [M21](https://openquantumproblems.com/p/M21) asks a different triple-correlation question for flat tori, which is outside the present result. [Blomer and Li](https://arxiv.org/abs/2211.02469) study correlations for random diagonal forms. Almost-everywhere Poisson statistics have substantial precedent. The point here is the explicit sufficient condition for **both** estimates, with uniform power savings. The argument uses a two-time estimate with one independently averaged ratio, then encodes exceptional rational cells by rank.
 
 ## 2. The periodic tests
 
@@ -97,7 +91,7 @@ $$
 
 Each nonconstant candidate for $h_*$ has derivative bounded by $\beta N q (N/q)^{\beta+1}\ll N^4$ by differentiating its length. The maximum has the same Lipschitz bound. Finally Cauchy–Schwarz and Parseval up to $|n|=N^{10}$ give the weighted sum in (1) there. Beyond this point the polynomial tests have no modes, and the height test has coefficients $\ll N^4/|n|$ by integration by parts. This proves (1).
 
-Use all products $P(t,r)=\prod_{j\le d} h_j(t y_j)$ of polynomial tests and the one product with every factor $h_*$. Include their time reversals by replacing $h_j(s)$ by $h_j(-s)$. There are $O_d(N^{6d\delta})$ products. Write $\mu_j=\int_0^1 h_j$ and $m_P=\prod_j\mu_j$. Constants may depend on $d$ and a fixed integer $A\ge2$. In estimates involving $r$, take the product measure with factors $\rho(r_j)\,dr_j$, where $\rho$ is nonnegative, smooth, compactly supported, and at least one on $[0,A+1]$. Denote integration in this finite measure by $\mathbb E$.
+Use all products $P(t,r)=\prod_{j\le d} h_j(t y_j)$, independently choosing a polynomial test or the height test at each index and optionally replacing each factor by its time reversal $h_j(-s)$. There are $O_d(N^{6d\delta})$ products. Write $\mu_j=\int_0^1 h_j$ and $m_P=\prod_j\mu_j$. Constants may depend on $d$ and a fixed integer $A\ge2$. In estimates involving $r$, take the product measure with factors $\rho(r_j)\,dr_j$, where $\rho$ is nonnegative, smooth, compactly supported, and at least one on $[0,A+1]$. Denote integration in this finite measure by $\mathbb E$.
 
 ## 3. Two time ranges
 
@@ -166,19 +160,13 @@ The largest exponents before logarithms are $-.634$ and $-1.344$, both at $d=4$.
 
 Here are details of the passage from (4) to the pointwise assertion, since a measure-zero exception by itself would not suffice. The tests are fixed independently of $F,\psi,M,L$ within the dyadic block. On the full box and $|t|\le1+U$ the suprema and Lipschitz constants in $(t,r)$ of the products are at most $N^{6d}$ for large $N$, by (1) and the product rule for differences. The scores and their maximum have Lipschitz constants at most $N^{8d}$ in $r$ for the sup metric.
 
-Partition $[0,A]^D$ into cells of side $h$ using their lower corners $p/2^k$ (use an integer $A>\max r_j$). At each corner compute a rational approximation $\widetilde Z$ of $Z$ within 1. Mark if $\widetilde Z\ge\lceil E\rceil$. These instructions are uniform and use only polynomial time in $N$ for fixed $d,A$, including enumeration of the entire grid. More explicitly,
-
-1. Use left endpoint sums at mesh $h$ for both time intervals, accumulating the long integral and taking prefix maxima. The quadrature error is $O((1+U)N^{6d}h)$. The endpoints are grid points. Use exact mode counts for the polynomial means with the phases evaluated to high precision, and a one-period quadrature at mesh $h$ for the height mean.
-2. At a rational argument all phases reduce modulo one by integer arithmetic. Evaluate the exponentials by Taylor sums on a bounded interval, using for instance the alternating arctangent series with the Machin formula for $\pi$. For the height compare rational squared lengths for $q\le N^2$ and nearest $p$, then use bisection with integer powers for the fixed rational exponent. Complex absolute values can also use bisection. All rounding cutoffs in the test indices and threshold are computed by integer powers.
-3. For instance approximate the scalar exponentials and height values to absolute error $h^3$, using dyadic rounding, and do the finite sums and products of these approximants exactly with final absolute values accurate to $h^3$. Each polynomial factor loses at most $H^2 h^3$, and each product loses at most $O_d(N^{3d+4}h^3)$ from these evaluations. Height mean quadrature adds $O_d(N^{2d+6}h)$ at the product level. Even after multiplication by $1+U$ all errors tend to zero. These operations have polynomial time cost in $N$, since the number of grid points, times, modes and summands is polynomial for fixed $d,A$, and the required scalar accuracy uses $O_d(\log N)$ fractional bits. Fix any deterministic rounding convention, using absolute-error approximations so exact equality of transcendental numbers is never tested.
-
-Thus every marked cell lies in the set in (4) for large $N$, and every point with $Z>2E$ lies in a marked cell. The number marked is at most
+Partition $[0,A)^D$ into half-open cells of side $h$ with lower corners $p/2^k$. Choose an integer $A\ge2$ with $A>\max_i r_i$. At each corner evaluate the rational approximation $\widetilde Z$ of Appendix B. Mark the corner if $\widetilde Z\ge\lceil E\rceil$. For all sufficiently large $\ell$, its error at the corner is at most one and the variation of $Z$ inside the cell is at most $N^{8d}h\le1$. Thus every marked cell is contained in the exceptional set in (4), while every point of the box with $Z>2E$ lies in a marked cell. The number of marks is at most
 
 $$
 C_{d,A} 2^{Dk} N^{-1/2}=C_{d,A} 2^{(D-1/(2B))k}.
 $$
 
-A fixed program for $d,A$ outputs $(p,2^k)$ given the binary rank of a marked corner in lexicographic order, by rerunning the grid computation. It finishes within $2^{k^2}$ steps eventually. Header and rank fit in $\lfloor(D-\delta)k\rfloor$ bits because $1/(2B)>\delta$. Take the half-open cell containing $r$ using coordinatewise floors. Its lower corner lies at distance strictly less than $2^{-k}$. Condition (R) excludes its being marked, at every sufficiently large scale. This argument needs no computable bound on the implicit constant in (4).
+Since $1/(2B)>\delta$, eventually every mark survives the list cutoff, including the integer rounding of the exponent. The lower corner selected by $p_i=\lfloor 2^k r_i\rfloor$ satisfies $\max_i|2^k r_i-p_i|<1$. Condition (G) precludes its presence in that list for all sufficiently large $\ell$. This is the only point where the hypothesis on the specific ratios enters.
 
 Consequently $Z\le2E$. Moving any time endpoint by at most $h$ costs $o(1)$ by the supremum bound. We have proved, for every test,
 
@@ -254,7 +242,7 @@ On $t_0<|t|\le U$ subtract $a$ and integrate by parts using (6). The endpoint bo
 
 Finally each sign graph has weighted sum $M^d\int F(u,\sigma u)\,du+O_F(M^{d-1})$ by the Riemann sum estimate. Graph overlaps require a coordinate zero and have total absolute weight $O_F(M^{d-1})$ by rapid decay. This gives the asserted sign term, since $\phi(0)=\psi(0)$. All errors fit the stated bound throughout the range of $L$. $\square$
 
-## Appendix. Lebesgue measure proof of the two time estimates in Lean
+## Appendix A. Lebesgue measure proof of the two time estimates in Lean
 
 Here is a second route to (2)–(5). It works directly with Lebesgue measure on $(0,A]^{d-1}$, for any fixed $A>0$. One can enlarge $A$ to cover the required box. Endpoint faces have zero volume. The quantitative conclusions for the marked cells use only this measure. The proof of (3) below avoids introducing a smooth density.
 
@@ -283,24 +271,13 @@ In the induction for $a\ge1$ take $g$ to be the remaining product. Each other va
 
 For $0<a\le1$, write $J(a,b)=\int_{(0,A]^{d-1}}\int_a^b|P|$. On $[a,b]$ with $b\le2a$ use $(A+1/a)B$ for each ratio, then Cauchy–Schwarz in time and space. This gives $J(a,b)^2\le2[A(A+1)]^{d-1}B^d a^{-n}$. Splitting at $2a$ and applying $(x+y)^2\le2x^2+2y^2$ proves the same bound with constant 8 for $J(a,1)^2$ since $2^{-n}\le1/4$. The file **TwoRanges** combines these results with the binary tree estimate for all mesh prefixes, including both endpoints.
 
-**TestCodes** even allows mixed products with independent reversals. Their number is at most $20^d N^{3/500}$. At level $E/2$ each individual exceptional set has volume $O_{d,A}(N^{-3/5})$, using a bound $O_d(N^{1/4})$ on the number of tree levels. The union therefore satisfies (4). **DyadicTail** gives the bound with the integer factor $2^{\lfloor\ell/2\rfloor}$ needed by the rank calculation. **CellSize** uses disjoint cells open on the left and closed on the right to count volume. For pointwise selection the floor still selects the lower corner, including points on a face. Both distance bounds hold separately. **GridStability** bounds the resulting score change by one for all large scales.
+**TestCodes** allows mixed products with independent reversals. Their number is at most $20^d N^{3/500}$. At level $E/2$ each individual exceptional set has volume $O_{d,A}(N^{-3/5})$, using a bound $O_d(N^{1/4})$ on the number of tree levels. The union therefore satisfies (4). **DyadicTail** gives the bound with the integer factor $2^{\lfloor\ell/2\rfloor}$ needed by the rank calculation. **CellSize** uses disjoint cells open on the left and closed on the right to count volume. For pointwise selection the floor still selects the lower corner, including points on a face. Both distance bounds hold separately. **GridStability** bounds the resulting score change by one for all large scales.
 
 **AllEndpoints** derives (5) for every coded product and all real endpoints using an accurate rational evaluator, a list enumerating the marks and a decoder reading its entries by rank. **Enumeration** discharges the list specification in **enumeratedEndpoints**. For $m=N^{4n-1}$, the cutoff $\lceil E\rceil$ equals $1+\lfloor\sqrt{\lfloor\sqrt{m-1}\rfloor}\rfloor$. Indeed the fourth power of the integer fourth root of $m-1$ is strictly below $m$, and the fourth power of its successor is at least $m$. The routine compares rational values to this integer, filters the finite grid and sorts by coordinate lists in lexicographic order. Its correctness is independent of the evaluator's accuracy.
 
-## Appendix. An explicit arithmetic alternative and the escape estimate
+## Appendix B. Exact rational algorithm and escape estimate
 
-The formal proof also gives a separate sufficient condition (G) with no reference to a universal machine. It is a restriction on the numerators of simultaneous dyadic approximations. It is tailored to this problem and expensive to test. No claim of equivalence with (R) or with a classical finite-type condition is needed. All lists in (G) are specified by terminating integer and rational operations. In particular, the test on the ratios does not involve an integral, a limit of empirical counts or a real-valued oracle.
-
-Write $n=d-2$, $D=n+1$ and $B=100(n+2)$. For positive integers $A$ and $k$, put $\ell=\lfloor k/B\rfloor$. List the vectors of integers $0\le p_i<A2^k$ in lexicographic order, retaining those for which **scoresQ** at $(n,\ell,p)$ is at least **thresholdInt** at $(n,\ell)$. Retain only the first $2^{\lfloor(D-\delta)k\rfloor}$ survivors, or all of them if fewer survive. Call this list $\mathcal P_{n,A,k}$. To be precise, even away from multiples of $B$, the evaluation argument is $p/2^{B\ell}$. Only multiples of $B$ are used for the pointwise estimates.
-
-**Condition (G).** For each positive integer $A$ and every sufficiently large $k$ depending on $A$, require
-
-$$
-  \forall p\in\mathcal P_{n,A,k},\qquad
-  \max_i |2^k r_i-p_i|\ \ge 1.
-$$
-
-The formal definition also allows $A=0$, for which the list is empty. The following gives the computational details of **scoresQ**. It replaces the implementation choices of Section 4 while keeping the accuracy required there.
+The formal definition also allows $A=0$, in which case the list is empty. Compute the two scores of Section 4 with $N=2^\ell$ at $p/2^{B\ell}$, using the following finite rules. In particular, all comparisons of scores at the threshold are exact.
 
 * Set $N=2^\ell$, $h=2^{-B\ell}$ and $d_0=1000d$. Use the mixed family of **TestCodes**. Its frequency limit is the integer $d_0$th root rounded down of $N^3$. The radius is one plus the integer $d_0$th root rounded down of $N^{d_0+1}-1$. The routine **binaryRoot** determines the digits from most to least significant by testing integer powers.
 * At a rational argument take the maximum of the squared inverse lengths in Section 2 by comparing rationals, with nearest integer given by rounding down after adding $1/2$. For maximum $Z$ return the real component $h\lfloor (Z^{d_0+1}/h^{2d_0})^{1/(2d_0)}\rfloor$ with zero imaginary component. Rounding down the radicand to an integer before extracting the integer root leaves this value unchanged. **HeightRoutine** bounds the absolute error by $h$.
@@ -320,7 +297,7 @@ $$
 
 **escapeForRatios** also proves this for almost every positive ratio vector, simultaneously for every $b>0$. These statements address the companion estimate.
 
-## Appendix: Truncated counting formula in Lean
+## Appendix C. Counting formula in Lean
 
 This appendix uses (G) throughout. Set $n=d-2$, $b=x_d$, $y=(1,x_1/b,\ldots,x_{d-1}/b)$ and $\phi(s)=\psi(bs)$. In the code each coordinate stores a pair of real or integer entries. The distinguished coordinate is placed first. Relabel the arguments of $F$ the same way. Write $J(s)=\int F(z)e(sQ_y(z))\,dz$ and $D(F)=\sum_\sigma\int F(u,\sigma u)\,du$. In [physicalCount](PhysicalCount.lean) all positive coefficients, both Schwartz weights, and all sufficiently large real $M$ are quantified. For each such $M$ there is a common $a>0$ with $M^{9/10}/2\le M^2a$ and $a\le M^{-21/20}$ such that simultaneously for every real $1\le L\le M^n$,
 
@@ -345,8 +322,43 @@ The theorem requires only the positive coefficients, dimension bound and (G). Th
 
 [signAsymptotic](SignAsymptotic.lean) assigns the positive sign to a zero entry. This partitions the diagonal exactly. Dropping this convention costs at most the sum over all coordinate slices with a zero, bounded by $O(M^{d-1})$ with the lower-dimensional envelope. Apply the first-order quadrature bound on each complete graph. This proves the stated $D(F)$ contribution with the required accuracy.
 
-### Oscillatory decay and remaining work
+### Oscillatory decay and cutoff removal
 
 [oscillatoryDecay](OscillatoryDecay.lean) proves $|J(s)|^2 |s|^{2d}\le C$ for every nonzero $s$. For $H=F e(sQ_y)$, write the squared modulus as the integral in $v$ of $\int \overline{H(x)} H(x+v)\,dx$. Let $R(v)=\sum y_i(v_{i,1}^2+v_{i,2}^2)$. Translating $x$ by $(v_{i,1},-v_{i,2})_i/(4sR(v))$ flips the phase of this correlation. Each application replaces the amplitude by a difference and divides by $-2$. Uniform integrable bounds on the differenced amplitudes give arbitrary inverse powers of $|s|\|v\|$ when the shift is small. In the remaining region use absolute integration. Integrating the resulting envelope at $sv$ gives the bound.
 
-The outstanding steps in Lean are to remove the cutoff and replace the Fourier weight by its value at zero with the stated uniform error, then identify $\int J$ with the cone density, including the vertex and the surface normalization. The time-limited decoder of (R) remains separate from (G).
+By [oscillatoryMoments](OscillatoryMoments.lean), both $J$ and $sJ$ are absolutely integrable. In the interval $|s|\le M^2a$, the difference between $\widehat\phi(s/(M^2L))$ and $\widehat\phi(0)$ is $O_\phi(|s|/M^2)$. Outside it, $1\le 2|s|/M^{9/10}$. These estimates imply a total replacement error $O(M^{-1/5})$ after integration against $J$ and before multiplication by $M^{2d-2}/L$. For the physical coefficients $x$ the continuous oscillatory integral is $J(bs)$, so its integral over $s$ is $b^{-1}\int J$. This accounts for the factor $b^{-1}$ in $\widehat\phi(0)$. See [completeVolume](CompleteVolume.lean), [physicalMass](PhysicalMass.lean) and [infiniteExpansion](InfiniteExpansion.lean).
+
+### Euclidean surface measure and the vertex
+
+Here take any positive coefficient vector $y$ and write $Q_y$ for its form. Choose a Schwartz function $\rho$ on the line with integral one, by inverse Fourier transformation of a smooth bump equal to one at zero. For $T>0$ Fourier inversion and Fubini give
+
+$$
+\int F(X)T\rho(TQ_y(X))\,dX
+=\int\widehat\rho(s/T)J(s)\,ds\ \longrightarrow\ \int J(s)\,ds .
+$$
+
+Boundedness of $\widehat\rho$ and integrability of $J$ justify the limit. The [tube argument](TubeLimit.lean) also has a direct computation in graph coordinates.
+
+Rotate the first two coordinate pairs by writing the original pairs as $((u+v)/\sqrt2,(v-u)/\sqrt2)$ and $((w+t)/\sqrt2,(t-w)/\sqrt2)$, interchanging their roles if the second absolute difference is larger. The first patch includes ties. The transformations preserve volume. Write $z=(u,t,X',w)$ where $X'$ is the tail. The form becomes
+
+$$
+Q_y=c v+2 y_{\rm other}wt+Q_{\rm tail}(X'),\qquad c=2y_{\rm pivot}u .
+$$
+
+For $u\ne0$ there is a unique root $v_*(z)$. Write $\Phi(z)$ for the original coordinates at that root. Substitution $s=Tc(v-v_*)$ gives a fiber limit $F(\Phi(z))/|c|$ by continuity and dominated convergence. Uniformly in $T$, the absolute integral in $v$ is bounded on the wedge by
+
+$$
+C_m\|\rho\|_1(1+\|(u,t,X')\|)^{-m}\,|u|^{-1}.
+$$
+
+Indeed the orthogonal coordinates bound $\|(u,t,X')\|$ by a constant times the norm of the original point. The available $w$ interval has length $2|u|$, so the bound is integrable for sufficiently large $m$. The base hyperplane $u=0$ has Lebesgue measure zero. Thus the two integrals of the fiber limits sum to $\int J$. See [sheetLimit](SheetLimit.lean) and [coneIntegral](ConeIntegral.lean).
+
+Each graph is one-to-one and the two images cover the cone disjointly except where both differences vanish. The latter set is contained in a linear subspace of dimension $2d-2$, hence has zero $(2d-1)$-dimensional Hausdorff measure. It includes the vertex. On the graphs the derivative Gram matrix is $I+\nabla v_*(\nabla v_*)^\top$ in the orthonormal frame. Its determinant is $1+|\nabla v_*|^2$. Differentiating the root identity yields
+$|\nabla Q_y(\Phi(z))|=|c|\sqrt{\det((D\Phi)^\top D\Phi)}$.
+Consequently the Euclidean surface integral of $F/|\nabla Q_y|$ equals the sum of the fiber integrals and is absolutely convergent.
+
+In Lean [coneSurface](SurfaceMeasure.lean) uses the chart definition of hypersurface measure, summing the pushforwards of the area elements on the disjoint domains. [surfaceElement](SurfaceMetric.lean) verifies the weight against the Gram matrix of the actual derivatives using the Euclidean coordinate dot product. [coneGeometry](SurfaceSupport.lean) certifies coverage, injectivity, the exceptional null set, regularity and support. [densityIdentity](AreaIntegral.lean) proves the integral identity. The development uses the Euclidean area formula as the definition of $dS$. It does not need a comparison of two normalizations of abstract Hausdorff measure.
+
+### Conclusions
+
+[pc2091](PC2091.lean) combines the exact uniform bound with [rowMinimum](BoxOrbit.lean) and the two-sided escape estimate. For $L=M^{d-2}$ the two prefactors coincide. [criticalLittle](CriticalConstant.lean) proves the error divided by $M^d$ tends to zero with the displayed leading constant, also when the leading terms cancel.

@@ -1,0 +1,135 @@
+BoxCount.pc2091 {n : ℕ} {x : Ratios (n + 1)} {b : ℝ} (hn : 2 ≤ n) (hx : ∀ (i : Fin (n + 1)), 0 < x i) (hb : 0 < b)
+  (g : arithmeticCondition (ratios x b)) : boxResult x b
+BoxCount.pc2091AlmostEverywhere {n : ℕ} (hn : 2 ≤ n) :
+  ∀ᵐ (r : Ratios (n + 1)), (∀ (i : Fin (n + 1)), 0 < r i) → ∀ (b : ℝ), 0 < b → boxResult (fun i => r i * b) b
+BoxCount.arithmeticDimension (n : ℕ) : dimH {x | ¬arithmeticCondition x} ≤ ENNReal.ofReal (exceptionalOrder (n + 1))
+def BoxCount.boxResult : {n : ℕ} → Ratios (n + 1) → ℝ → Prop :=
+fun {n} x b =>
+  have y := Fin.cons b x;
+  escapeClaim x b ∧
+    (∀ (M : ℝ), 0 < M → ∀ (ξ : ℝ) (i : Fin (n + 2)), minimumSpec (y i) M ξ) ∧
+      surfaceCertificate y ∧
+        ∀ (f : Weight (n + 2)),
+          MeasureTheory.Integrable (coneIntegrand y f) (coneSurface y) ∧
+            (∀ (σ : Sign (n + 2)), MeasureTheory.Integrable (fun u => f ((graphMap σ) u)) MeasureTheory.volume) ∧
+              ∀ (ψ : Profile),
+                (∀ (M : ℝ), 0 < M → ∀ (L : ℝ), Summable fun z => sample f M z * ψ (L * linearForm y z)) ∧
+                  powerLaw y f ψ ∧ criticalError y f ψ =o[Filter.atTop] fun M => M ^ (n + 2)
+def BoxCount.powerLaw : {n : ℕ} → Ratios (n + 2) → Weight (n + 2) → Profile → Prop :=
+fun {n} y f ψ =>
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (M : ℝ) in Filter.atTop,
+        ∀ (L : ℝ),
+          1 ≤ L →
+            L ≤ M ^ n →
+              ‖weightedCount y f ψ M L -
+                    (ψ 0 * ↑M ^ (n + 2) * signIntegral f +
+                      (↑M ^ (2 * (n + 2) - 2) / ↑L * ∫ (t : ℝ), ψ t) * coneDensity y f)‖ ≤
+                C * M ^ (2 * (↑n + 2) - 2 - 1 / 5) / L
+def BoxCount.criticalError : {n : ℕ} → Ratios (n + 2) → Weight (n + 2) → Profile → ℝ → ℂ :=
+fun {n} y f ψ M => weightedCount y f ψ M (M ^ n) - ↑M ^ (n + 2) * leading y f ψ
+def BoxCount.weightedCount : {d : ℕ} → Ratios d → Weight d → Profile → ℝ → ℝ → ℂ :=
+fun {d} y f ψ M L => ∑' (z : Site d), sample f M z * ψ (L * linearForm y z)
+def BoxCount.linearForm : {d : ℕ} → Ratios d → Site d → ℝ :=
+fun {d} y z => ∑ i, y i * ↑(frequency (z i))
+def BoxCount.frequency : ModePair → ℤ :=
+fun z => z.1 ^ 2 - z.2 ^ 2
+def BoxCount.sample : {d : ℕ} → Weight d → ℝ → Site d → ℂ :=
+fun {d} f M z => f (atScale M z)
+def BoxCount.atScale : {d : ℕ} → ℝ → Site d → Space d :=
+fun {d} M z => M⁻¹ • liftSite z
+def BoxCount.leading : {n : ℕ} → Ratios (n + 2) → Weight (n + 2) → Profile → ℂ :=
+fun {n} y f ψ => ψ 0 * signIntegral f + (∫ (t : ℝ), ψ t) * coneDensity y f
+def BoxCount.coneDensity : {n : ℕ} → Ratios (n + 2) → Weight (n + 2) → ℂ :=
+fun {n} y f => ∫ (x : Space (n + 2)), coneIntegrand y f x ∂coneSurface y
+def BoxCount.coneIntegrand : {n : ℕ} → Ratios (n + 2) → Weight (n + 2) → Space (n + 2) → ℂ :=
+fun {n} y f x => f x / ↑(gradientSize y x)
+def BoxCount.gradientSize : {n : ℕ} → Ratios n → Space n → ℝ :=
+fun {n} y x => √(gradSq y x)
+def BoxCount.gradSq : {n : ℕ} → Ratios n → Space n → ℝ :=
+fun {n} y x => ∑ i, ∑ b, (fderiv ℝ (boxQ y).value x) (vecAxis i b) ^ 2
+def BoxCount.coneSurface : {n : ℕ} → Ratios (n + 2) → MeasureTheory.Measure (Space (n + 2)) :=
+fun {n} y => patchMeasure y false + patchMeasure y true
+def BoxCount.patchMeasure : {n : ℕ} → Ratios (n + 2) → Bool → MeasureTheory.Measure (Space (n + 2)) :=
+fun {n} y b => MeasureTheory.Measure.map (sheet y b) (areaLaw y b)
+def BoxCount.areaLaw : {n : ℕ} → Ratios (n + 2) → Bool → MeasureTheory.Measure (Chart n) :=
+fun {n} y b => (MeasureTheory.volume.restrict (patch n b)).withDensity fun z => ↑(areaWeight y b z)
+def BoxCount.areaMatrix : {n : ℕ} → (Chart n → Space (n + 2)) → Chart n → Matrix (Directions n) (Directions n) ℝ :=
+fun {n} g z i j => spaceDot ((fderiv ℝ g z) (baseAxis i)) ((fderiv ℝ g z) (baseAxis j))
+def BoxCount.surfaceCertificate : {n : ℕ} → Ratios (n + 2) → Prop :=
+fun {n} y =>
+  (MeasureTheory.Measure.hausdorffMeasure (2 * (↑n + 2) - 1)) (exceptional n) = 0 ∧
+    Disjoint (facePiece y false) (facePiece y true) ∧
+      facePiece y false ∪ facePiece y true = {x | (boxQ y).value x = 0} \ exceptional n ∧
+        (∀ (b : Bool),
+            Set.BijOn (sheet y b) (patch n b) (facePiece y b) ∧
+              ∀ z ∈ patch n b,
+                DifferentiableAt ℝ (sheet y b) z ∧
+                  0 < (areaMatrix (sheet y b) z).det ∧ areaFactor y b z = √(areaMatrix (sheet y b) z).det) ∧
+          ∀ᵐ (x : Space (n + 2)) ∂coneSurface y, (boxQ y).value x = 0 ∧ 0 < gradientSize y x
+def BoxCount.signIntegral : {d : ℕ} → Weight d → ℂ :=
+fun {d} f => ∑ σ, ∫ (x : Plane d), f ((graphMap σ) x)
+def BoxCount.graphMap : {d : ℕ} → Sign d → Plane d →L[ℝ] Space d :=
+fun {d} σ =>
+  ContinuousLinearMap.pi fun i =>
+    have p := ContinuousLinearMap.proj i;
+    p.prod (if σ i = true then p else -p)
+def BoxCount.arithmeticCondition : {n : ℕ} → Ratios (n + 1) → Prop :=
+fun {n} y => ∀ (A : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, ∀ p ∈ numeratorList n A k, ∃ i, 1 ≤ |2 ^ k * y i - ↑(p i)|
+def BoxCount.numeratorList : (n : ℕ) → ℕ → ℕ → List (Fin (n + 1) → ℤ) :=
+fun n A k => List.take (2 ^ bitBudget (n + 1) k) (marks n A k)
+def BoxCount.bitBudget : ℕ → ℕ → ℕ :=
+fun D k => (D * block D - 1) * k / block D
+def BoxCount.block : ℕ → ℕ :=
+fun D => 1000 * (D + 1)
+def BoxCount.marks : (n : ℕ) → ℕ → ℕ → List (Fin (n + 1) → ℤ) :=
+fun n A => markList A (scoresQ n)
+def BoxCount.markedPoints : {n : ℕ} → ℕ → Estimates n → ℕ → Finset (Fin (n + 1) → ℤ) :=
+fun {n} A f k =>
+  have l := k / (100 * (n + 2));
+  {p ∈ Fintype.piFinset fun x => Finset.Ico 0 (↑A * 2 ^ k) | ↑(thresholdInt n l) ≤ f l p}
+def BoxCount.scoresQ : (n : ℕ) → Estimates n :=
+fun n => evaluateQ letterQ n
+def BoxCount.ratios : {n : ℕ} → Ratios (n + 1) → ℝ → Ratios (n + 1) :=
+fun {n} x b i => x i / b
+def BoxCount.escapeClaim : {n : ℕ} → Ratios (n + 1) → ℝ → Prop :=
+fun {n} x b =>
+  1 < betaAt n ∧
+    ∃ C,
+      0 < C ∧
+        ∀ᶠ (M : ℝ) in Filter.atTop,
+          ∀ (L : ℝ), 1 ≤ L → L ≤ M ^ (↑n + 1 / 20) → 1 / L * escapeIntegral x b M L ≤ C * (1 + M ^ (↑n - 1 / 5) / L)
+def BoxCount.betaAt : ℕ → ℝ :=
+fun n => 1 + smallExponent (n + 2)
+def BoxCount.smallExponent : ℕ → ℝ :=
+fun d => 1 / (1000 * ↑d)
+def BoxCount.escapeIntegral : {n : ℕ} → Ratios (n + 1) → ℝ → ℝ → ℝ → ℝ :=
+fun {n} x b M L => ∫ (ξ : ℝ) in {ξ | lowerCut M < |ξ| ∧ |ξ| ≤ L}, alpha x b M ξ ^ betaAt n
+def BoxCount.lowerCut : ℝ → ℝ :=
+fun M => M ^ (-21 / 20)
+def BoxCount.alpha : {n : ℕ} → Ratios (n + 1) → ℝ → ℝ → ℝ → ℝ :=
+fun {n} x b M ξ => (∏ i, rowHeight (x i) M ξ) * rowHeight b M ξ
+def BoxCount.minimumSpec : ℝ → ℝ → ℝ → Prop :=
+fun x M ξ =>
+  (orbit x M ξ).det = 1 ∧
+    ∃ u,
+      u ≠ 0 ∧
+        0 < rowNorm (orbit x M ξ) u ∧
+          rowHeight x M ξ = (rowNorm (orbit x M ξ) u)⁻¹ ∧
+            ∀ (v : Fin 2 → ℤ), v ≠ 0 → rowNorm (orbit x M ξ) u ≤ rowNorm (orbit x M ξ) v
+def BoxCount.rowNorm : Mat2 → (Fin 2 → ℤ) → ℝ :=
+fun g u =>
+  have w := Matrix.vecMul (fun i => ↑(u i)) g;
+  √(w 0 ^ 2 + w 1 ^ 2)
+def BoxCount.orbit : ℝ → ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun x M ξ => basePoint x * horocycle ξ * geodesic (Real.log M)
+def BoxCount.basePoint : ℝ → Mat2 :=
+fun x => !![√x, 0; 0, (√x)⁻¹]
+def BoxCount.horocycle : ℝ → Mat2 :=
+fun ξ => !![1, ξ; 0, 1]
+def BoxCount.geodesic : ℝ → Mat2 :=
+fun t => !![Real.exp (-t), 0; 0, Real.exp t]
+'BoxCount.pc2091' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.pc2091AlmostEverywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.arithmeticDimension' depends on axioms: [propext, Classical.choice, Quot.sound]

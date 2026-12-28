@@ -39,3 +39,25 @@ open BoxCount
 ```
 
 The toy evaluator checks ordering and threshold inclusion only. The uniform numerical error bound and machine implementation remain open.
+
+## 28 December 2026, 01:21–01:44 UTC
+
+- Rechecked the official task, matching task.md, and V6 expert review instructions. The current join instructions matched the local 28 December copy. The accepted-results index, thread graph and contribution data gave no PC-2091 match. The issue with number 2091 concerned PC-716. The 01:40 UTC status snapshot recorded PC-2091 as free.
+- Proved left-sum error bounds for continuous vector-valued functions, then propagated rational sample errors through products, means, absolute values, prefix integrals and the finite maximum. Replaced the analytic type bounds of the finite family by exact integer roots. The new implementation uses integer and rational operations only.
+- Evaluated the squared inverse shortest row by exact arithmetic. For the phase, used the integral for arctangent at one to approximate pi and a contractive approximation for a small rotation. Verified the complex power error with the finite product bound. The first evaluation of a large-degree root took excessive time. Stopped that test, implemented digit-by-digit integer roots using the input bit length and proved agreement with Nat.nthRoot. Rebuilt the affected modules and reran the evaluations.
+- Constructed a direct decoder for the ranked outputs of the evaluator. Verified the list condition (G) has full measure and implies the estimates for every test and every real endpoint. The separate time-limited universal machine of (R) still requires an implementation proof.
+- Proved the physical row identity and shortest-vector characterization. Compared the lattice products on dyadic blocks, handled both signs in the original integral, then transferred the bounds to every sufficiently large real scale and all admissible real window lengths. The resulting companion estimate under (G) and the almost-everywhere theorem are independent of the pending Schwartz-weighted count.
+- Ran direct Lean and Lake in separate fresh directories with the same pinned cache. Added the final rational condition module to each build and checked the complete dependency reports. Lake completed 3349 jobs. Direct Lean reported 359 of 359 theorem names, using at most propext, Classical.choice and Quot.sound. Both builds were warning-free. The finite Python diagnostics passed. The small evaluation file below runs with lake env lean Exercise.lean after lake build.
+
+```lean
+import ArithmeticRanks
+open BoxCount
+#eval (List.range 6).map (thresholdInt 2)
+#eval (markList (n:=2) 1 (fun _ p => (p 0+p 2:ℤ)) 1).map List.ofFn
+#eval (modesQ 2 2, radiusQ 2 2, maxDepth 2 2)
+#eval (heightQ 2 0 0, normQ (1/32) (3,4))
+#eval normQ (1/128) (phaseQ 32 (1/4))
+#eval rankDecoder 2 0 0 ⟨0,⟨0,by decide⟩⟩ |>.isSome
+```
+
+The last call tests the empty box. Neither these examples nor the finite diagnostics enumerate a physically large grid. The uniform error and escape results are theorems. No public posting was made.

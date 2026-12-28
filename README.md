@@ -6,6 +6,10 @@
 
 Condition (R) excludes simultaneous approximations within 1/q from a precisely specified list of rationals with short time-bounded descriptions. The exception has Hausdorff codimension at least 1/(1000d). Section 1 gives an algorithm constructing computable examples. The condition excludes algebraic ratios among the normalized coordinates and costs far too much to test at large scales. The argument does not establish sufficiency of ordinary bad approximability.
 
+## Formal result
+
+The [arithmetic appendix](submission/Proof.md#appendix-an-explicit-arithmetic-alternative-and-the-escape-estimate) specifies an alternative condition (G) by finite integer and rational computations. [rectangularEscape](submission/RationalCondition.lean) proves the companion estimate in Lean under (G). The condition has full measure. [escapeForRatios](submission/EscapeTheorem.lean) gives the metric version. The full counting theorem remains a written candidate.
+
 ## Verification
 
 Use Lean 4.35.0 with Mathlib pinned by lakefile.toml, and Python 3.10 or newer.
@@ -15,7 +19,7 @@ lake build
 python -I submission/check.py
 ```
 
-There are 264 audited theorems across 81 Lean modules, including the import modules. The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
+There are 359 audited theorems across 110 Lean modules, including the import modules. The recorded run uses a fresh directory with the pinned dependency cache. Every theorem prints its dependencies. The Python checks compare small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. They do not test an asymptotic claim.
 
 | Lean module | Scope |
 |---|---|
@@ -39,8 +43,13 @@ There are 264 audited theorems across 81 Lean modules, including the import modu
 | [GridStability](submission/GridStability.lean) | Uniform control of the score when moving by one mesh unit |
 | [AllEndpoints](submission/AllEndpoints.lean) | Pointwise test bounds up to every real endpoint conditional on the rational algorithm and decoder |
 | [Enumeration](submission/Enumeration.lean) | Executable lexicographic enumeration given a rational score evaluator, with an exact integer cutoff and rank-transfer theorem |
+| [ProgramAccuracy](submission/ProgramAccuracy.lean) | Uniform error propagation for quadrature, products and maxima |
+| [HeightRoutine](submission/HeightRoutine.lean) and [TrigRoutine](submission/TrigRoutine.lean) | Certified rational evaluation of both types of test |
+| [Evaluator](submission/Evaluator.lean) and [ArithmeticRanks](submission/ArithmeticRanks.lean) | Executable rational scores, direct rank access and all real endpoints |
+| [FlowRows](submission/FlowRows.lean) and [EscapeIntegral](submission/EscapeIntegral.lean) | Actual shortest physical rows and the integral over both signs |
+| [RationalCondition](submission/RationalCondition.lean) | Full measure of (G) and the companion estimate under this arithmetic condition |
 
-The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The remaining obligations include the numerical algorithm and the time-bounded implementation of enumeration and decoding, the transfer to general weights, Poisson summation and the final counting and escape estimates. There is no official automatic checker for this expert problem.
+The [appendix](submission/Proof.md#appendix-lebesgue-measure-proof-of-the-two-time-estimates-in-lean) explains the direct Fourier argument used in Lean. The remaining obligations include the time-bounded simulation for (R), the transfer to general weights, Poisson summation and the final counting asymptotic. There is no official automatic checker for this expert problem.
 
 ## References and tools
 

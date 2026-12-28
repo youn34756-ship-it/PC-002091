@@ -287,4 +287,35 @@ For $0<a\le1$, write $J(a,b)=\int_{(0,A]^{d-1}}\int_a^b|P|$. On $[a,b]$ with $b\
 
 **AllEndpoints** derives (5) for every coded product and all real endpoints using an accurate rational evaluator, a list enumerating the marks and a decoder reading its entries by rank. **Enumeration** discharges the list specification in **enumeratedEndpoints**. For $m=N^{4n-1}$, the cutoff $\lceil E\rceil$ equals $1+\lfloor\sqrt{\lfloor\sqrt{m-1}\rfloor}\rfloor$. Indeed the fourth power of the integer fourth root of $m-1$ is strictly below $m$, and the fourth power of its successor is at least $m$. The routine compares rational values to this integer, filters the finite grid and sorts by coordinate lists in lexicographic order. Its correctness is independent of the evaluator's accuracy.
 
-What remains for (5) is to produce the rational routine with error at most one and prove decoding by rank within the time budget. The formalization also stops short of the subsequent Schwartz-weight argument and the two conclusions of the problem.
+## Appendix. An explicit arithmetic alternative and the escape estimate
+
+The formal proof also gives a separate sufficient condition (G) with no reference to a universal machine. It is a restriction on the numerators of simultaneous dyadic approximations. It is tailored to this problem and expensive to test. No claim of equivalence with (R) or with a classical finite-type condition is needed. All lists in (G) are specified by terminating integer and rational operations. In particular, the test on the ratios does not involve an integral, a limit of empirical counts or a real-valued oracle.
+
+Write $n=d-2$, $D=n+1$ and $B=100(n+2)$. For positive integers $A$ and $k$, put $\ell=\lfloor k/B\rfloor$. List the vectors of integers $0\le p_i<A2^k$ in lexicographic order, retaining those for which **scoresQ** at $(n,\ell,p)$ is at least **thresholdInt** at $(n,\ell)$. Retain only the first $2^{\lfloor(D-\delta)k\rfloor}$ survivors, or all of them if fewer survive. Call this list $\mathcal P_{n,A,k}$. To be precise, even away from multiples of $B$, the evaluation argument is $p/2^{B\ell}$. Only multiples of $B$ are used for the pointwise estimates.
+
+**Condition (G).** For each positive integer $A$ and every sufficiently large $k$ depending on $A$, require
+
+$$
+  \forall p\in\mathcal P_{n,A,k},\qquad
+  \max_i |2^k r_i-p_i|\ \ge 1.
+$$
+
+The formal definition also allows $A=0$, for which the list is empty. The following gives the computational details of **scoresQ**. It replaces the implementation choices of Section 4 while keeping the accuracy required there.
+
+* Set $N=2^\ell$, $h=2^{-B\ell}$ and $d_0=1000d$. Use the mixed family of **TestCodes**. Its frequency limit is the integer $d_0$th root rounded down of $N^3$. The radius is one plus the integer $d_0$th root rounded down of $N^{d_0+1}-1$. The routine **binaryRoot** determines the digits from most to least significant by testing integer powers.
+* At a rational argument take the maximum of the squared inverse lengths in Section 2 by comparing rationals, with nearest integer given by rounding down after adding $1/2$. For maximum $Z$ return the real component $h\lfloor (Z^{d_0+1}/h^{2d_0})^{1/(2d_0)}\rfloor$ with zero imaginary component. Rounding down the radicand to an integer before extracting the integer root leaves this value unchanged. **HeightRoutine** bounds the absolute error by $h$.
+* For the polynomial test use rational pairs with ordinary complex addition and multiplication. Set $m=136(2R+1)^2/h$. Replace $\pi$ by $P_m=(4/m)\sum_{i=0}^{m-1}(1+(i/m)^2)^{-1}$. For each phase argument $s$ take $u=2P_m\{s\}/m$ and use $(1-u^2+iu)^m$. The integrand for $P_m$ has Lipschitz constant at most one before the multiplier 4. Thus $0\le P_m\le4$ and $|P_m-\pi|\le4/m$. For $|u|\le1$ the complex base has norm at most one and differs from $e^{iu}$ by at most $2u^2$. Telescoping the power costs at most $128/m$. The constant approximation costs at most $8/m$ more. Summing the errors and dividing by $N$ gives absolute error at most $h$ in the test. The reversal simply negates the argument.
+* Use left sums with step $h$ for the early integral, all long prefixes and every one-period mean. For the latter two calculations perform the complex sums, products and centering before taking the norm. For the early integral take the norm at each sample first. For a rational pair $(a,b)$ evaluate the norm as $h\lfloor\sqrt{(a^2+b^2)/h^2}\rfloor$. Maximize the resulting rational scores.
+
+For a uniform error check write $M_0=26N^2$, $L_0=(2+200\pi)N^4$ and $U_0=3N^{n+1}$. Each exact and sampled factor has norm at most $M_0$. Within a single step the factor error is bounded by $L_0Ah+h$. The product error is bounded by $R_0=dM_0^{d-1}(L_0Ah+h)$. The same bound works for the product of means by the one-period rule. The early integral has error at most $(R_0+h)U_0$, and every long prefix has error at most $2R_0U_0+h$. Since $3(R_0+h)U_0\le1$ eventually, **scoresAccurate** gives error at most one on the whole grid. The enormous bit sizes make actual enumeration impractical.
+
+**ArithmeticRanks** reads positions in this particular list directly by their binary ranks. **arithmeticIff** identifies the resulting exclusion with (G). **arithmeticFull** proves full Lebesgue measure by taking the countable intersection over $A$. By the established packing and rank bounds, at scales $k=B\ell$ the truncation eventually loses no marks. Thus **rankEndpoints** proves (5) under (G) with no additional accuracy, rank-access or timing premise.
+
+**rectangularEscape** applies this result to the companion problem. The last coefficient is $b=x_d$, and the vector of the first $d-1$ coefficients is called $x$ in Lean. The input to (G) is $(x_i/b)_i$. **actualShortest** identifies the inverse shortest row length of each physical factor with the normalized maximum at scale $M/\sqrt{x_i}$ and argument $x_i\xi$. The comparison factor with the scale $N$ is at most $2/\sqrt{x_i}+\sqrt{x_i}$. **escapeIntegral** integrates the actual product raised to $1+\delta$ on the two-sided set with strict lower and weak upper cutoff. Evenness, the first moment and the time change $t=b\xi$ give, for all sufficiently large real $M$ and all $1\le L\le M^{d-2+1/20}$,
+
+$$
+  L^{-1}\int_{M^{-21/20}<|\xi|\le L}\alpha_d^{1+\delta}\,d\xi
+  \le C_x(1+M^{d-2-1/5}/L).
+$$
+
+**escapeForRatios** also proves this for almost every positive ratio vector, simultaneously for every $b>0$. These statements address the companion estimate. The time-bounded machine simulation for (R) and the transfer from (5) to the Schwartz-weighted count still require formal proofs. The argument for the count in Sections 6 onward remains a written candidate.

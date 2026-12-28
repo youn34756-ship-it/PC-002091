@@ -343,8 +343,136 @@ lean -j4 -o Enumeration.olean Enumeration.lean
 'BoxCount.markMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoxCount.exactEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoxCount.enumeratedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o LeftSums.olean LeftSums.lean
+'BoxCount.stepError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.leftError' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o ExactPairs.olean ExactPairs.lean
+'BoxCount.timesEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.scaleEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.prodEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.leftEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.normQerror' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o SampleBounds.olean SampleBounds.lean
+'BoxCount.trackStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.meanError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.meanSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.allFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o TableProducts.olean TableProducts.lean
+'BoxCount.sampleError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.averageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o ScoreErrors.olean ScoreErrors.lean
+'BoxCount.approximateSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.shortError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.longError' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o RationalGrid.olean RationalGrid.lean
+'BoxCount.ceilQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.startQcast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.depthEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.stepQcast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.stepQpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.tickSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.durationEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o RootImports.olean RootImports.lean
+lean -j4 -o BinaryRoot.olean BinaryRoot.lean
+'BoxCount.digitsExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.binaryExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o IntegerPowers.olean IntegerPowers.lean
+'BoxCount.rootFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.exponentId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.modesEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.radiusEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o ScoreProgram.olean ScoreProgram.lean
+'BoxCount.evaluationEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.gridQreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.gridQsize' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o PrecisionBudget.olean PrecisionBudget.lean
+'BoxCount.budgetEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.budgetUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o EntryAccuracy.olean EntryAccuracy.lean
+'BoxCount.letterTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.entryAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o ProgramAccuracy.olean ProgramAccuracy.lean
+'BoxCount.supApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.programAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o RationalLattice.olean RationalLattice.lean
+'BoxCount.floorIntCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.roundCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.squaredCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.maxSquaredCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o HeightRoutine.olean HeightRoutine.lean
+'BoxCount.heightPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.heightAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.heightRoutine' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o CircleConstant.olean CircleConstant.lean
+'BoxCount.piSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.arcDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.piAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o SmallRotation.olean SmallRotation.lean
+'BoxCount.rotationSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.rotationError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.rotateAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o RationalPhase.olean RationalPhase.lean
+'BoxCount.expDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.phaseFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.phaseAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o TrigRoutine.olean TrigRoutine.lean
+'BoxCount.phaseBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.angleCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.trigAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o Evaluator.olean Evaluator.lean
+'BoxCount.basePrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.letterAccurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.scoresAccurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.decodedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o ArithmeticRanks.olean ArithmeticRanks.lean
+'BoxCount.rankReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.ranksAlmostEverywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.rankEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o FlowRows.olean FlowRows.lean
+'BoxCount.actualLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.actualShortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.maxPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.maxEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.rowCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o FlowProduct.olean FlowProduct.lean
+'BoxCount.alphaPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.alphaContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.alphaEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.flowCostPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.alphaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o HeightProduct.olean HeightProduct.lean
+'BoxCount.betaInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.normalizedBasic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.normalizedCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.normalizedEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.meanIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.normalizedLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o NormalizedEscape.olean NormalizedEscape.lean
+'BoxCount.heightMeanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.normalizedEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o EscapeScales.olean EscapeScales.lean
+'BoxCount.upperRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.scaleRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.scaleSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o EscapeIntegral.olean EscapeIntegral.lean
+'BoxCount.evenWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.escapeCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o EscapeTheorem.olean EscapeTheorem.lean
+'BoxCount.escapeFromTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.escapeByRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.escapeForRatios' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j4 -o RationalCondition.olean RationalCondition.lean
+'BoxCount.cornerDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.arithmeticIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.arithmeticFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.rectangularEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
 [1, 4, 12, 39, 128, 431]
 [[0, 0, 1], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]]
+(1, 5, 805)
+(1, 5)
+123 / 128
+false
 DFT and diagonal agree for 81 samples
 Height tests passed at N = 2
 Height tests passed at N = 4

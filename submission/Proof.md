@@ -1,21 +1,16 @@
-# Critical windows for rectangular boxes under a simultaneous dyadic approximation condition
+# Quantitative almost-everywhere counting and escape of mass for rectangular boxes
 
 ## 1. Statement
 
-Use the form $Q$ of [PC-2091](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091). Thus $Q(u,v)=\sum_{j=1}^d x_j(u_j^2-v_j^2)$, with $x_j>0$. Put $D=d-1$, $r=(x_j/x_d)_{j<d}$ and $y=(r,1)$. Fix $\delta=1/(1000d)$. We give an explicit sufficient Diophantine condition (G) on $r$. Its lists of forbidden numerators depend only on the dimension, box bound and scale. They use finite integer and rational operations. The test of $r$ against these lists uses only simultaneous approximation inequalities.
+**Partial result for [PC-2091](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091).** We prove both estimates for Lebesgue-almost every positive ratio vector in each dimension $d\ge4$. The question of a classical Diophantine hypothesis implying these estimates remains open here. In particular we do not establish them for all badly approximable vectors or certify any specified algebraic vector.
 
-Write $n=d-2$, $D=n+1$ and $B=100(n+2)$. For positive integers $A$ and $k$, put $\ell=\lfloor k/B\rfloor$. List the vectors of integers $0\le p_i<A2^k$ in lexicographic order, retaining those for which **scoresQ** at $(n,\ell,p)$ is at least **thresholdInt** at $(n,\ell)$. Retain only the first $2^{\lfloor(D-\delta)k\rfloor}$ survivors, or all of them if fewer survive. Call this list $\mathcal P_{n,A,k}$. To be precise, even away from multiples of $B$, the evaluation argument is $p/2^{B\ell}$. Only multiples of $B$ are used for the pointwise estimates.
+### Quantitative almost-everywhere theorem
 
-**Condition (G).** For each positive integer $A$ and every sufficiently large $k$ depending on $A$, require
+[Lean statement and proof](../Metric.lean) · [Definition of the joint conclusion](PC2091.lean) · [Expanded formulas](../statement.txt)
 
-$$
-  \forall p\in\mathcal P_{n,A,k},\qquad
-  \max_i |2^k r_i-p_i|\ \ge 1.
-$$
+Put $D=d-1$, $\delta=1/(1000d)$ and $n=d-2$. There is a set $\mathcal E_d\subset(0,\infty)^D$ of Lebesgue measure zero and Hausdorff dimension at most $D-\delta$ with the following property. For **every** $r\in(0,\infty)^D\setminus\mathcal E_d$ and **every** $b>0$, set $y=(r,1)$, $x=by$ and $Q(u,v)=\sum_{j=1}^d x_j(u_j^2-v_j^2)$.
 
-Here **thresholdInt** is $\lceil (2^\ell)^{n-1/4}\rceil$. Appendix B specifies **scoresQ** completely. The lists are designed using rational models of the periodic tests below. They do not use $F$, $\psi$, the spectrum of the box to be tested, or an oracle for a real integral. The condition is costly to test even at a single scale. No claim is made that a familiar finite-type hypothesis suffices.
-
-**Theorem.** For every $d\ge4$ and every $r$ satisfying (G), for arbitrary fixed Schwartz weights on $\mathbb R^{2d}$ and $\mathbb R$, uniformly for real $1\le L\le M^{d-2}$,
+For any fixed complex Schwartz weights $F$ on $\mathbb R^{2d}$ and $\psi$ on $\mathbb R$, as real $M\to\infty$, uniformly in real $1\le L\le M^{d-2}$,
 
 $$
 \begin{aligned}
@@ -37,15 +32,38 @@ $$
 \qquad (1\le L\le M^{d-2+1/20}),
 $$
 
-with $\beta=1+\delta$, $\eta=1/20$. In particular the count error at mean spacing is $O(M^{d-1/5})$.
+with $\beta=1+\delta$, $\eta=\theta=1/20$ and $\tau=1/5$. The range of $L$ in this second bound is longer than the counting range. The exceptional set is chosen before $b,F,\psi$. The constants and starting scales may depend on $d,x$ and, for the count, on the two weights. They are independent of $L$.
 
-### Scope of the hypothesis
+At $L=M^{d-2}$ both main terms have prefactor $M^d$ and the error is $O_{x,F,\psi}(M^{d-1/5})=o(M^d)$. More generally, divide the count and its two displayed terms by $M^d$ and take $L=\lambda M^{d-2}$ for $\lambda_0\le\lambda\le1$, with fixed $\lambda_0>0$. The absolute error is at most $C_{x,F,\psi}\lambda_0^{-1} M^{-1/5}$, even if the main terms cancel. The normalized height moment is then bounded by $C_x(1+\lambda_0^{-1}M^{-1/5})$.
 
-For fixed $A,k$, the open forbidden cubes number at most $2^{(D-\delta)k}$ and have diameter $2^{1-k}$ in the sup metric. For $s>D-\delta$ their total $s$-cost over $k\ge K$ tends to zero by a geometric series. For each $A$ this covers the set failing the eventual exclusion. A countable union over $A$ proves that the exceptional set has Hausdorff dimension at most $D-\delta$. In particular (G) holds almost everywhere. The same ratios work simultaneously for every positive $x_d$ and all pairs of Schwartz weights. See [arithmeticDimension](ArithmeticDimension.lean) and [pc2091AlmostEverywhere](PC2091.lean).
+### Relation to earlier results
 
-### Context
+**Flat tori.** [Kim, Marklof and Welsh, §1.1, p. 3](https://arxiv.org/pdf/2601.03209#page=3) credit VanderKam [Van99b, Van99a, Van00] with almost-all results for flat tori in dimensions at least four. We use their account of these works. A full-measure statement in the space of general quadratic forms alone does not restrict to the lower-dimensional diagonal family. For example, [Blomer and Li, p. 3](https://arxiv.org/pdf/2211.02469#page=3) distinguish the ten coefficients in the general four-variable case from the four diagonal coefficients.
 
-[Kim, Marklof and Welsh](https://arxiv.org/abs/2601.03209) treat dimension three under classical arithmetic conditions. Their analysis motivates the two terms, height and small-time split. [M21](https://openquantumproblems.com/p/M21) asks a different triple-correlation question for flat tori, which is outside the present result. [Blomer and Li](https://arxiv.org/abs/2211.02469) study correlations for random diagonal forms. Almost-everywhere Poisson statistics have substantial precedent. The point here is the explicit sufficient condition for **both** estimates, with uniform power savings. The argument uses a two-time estimate with one independently averaged ratio, then encodes exceptional rational cells by rank.
+**Rectangular tori.** [Blomer and Li, arXiv:2211.02469v2, Theorems 2 and 5](https://arxiv.org/pdf/2211.02469#page=3) directly cover the diagonal pair problem. Set their degree to $2$, their number of variables to our $d$, and their correlation order to $2$. Theorem 2 applies for $d\ge4$ and Theorem 5 even covers $d=3$. Their (1.2) uses distinct indices, positive integer vectors and unfolded levels proportional to $Q_0(u)^{d/2}$, where $Q_0(u)=\sum_j x_j u_j^2$. Their (1.4) already gives a power saving in mean square over coefficients for a fixed spacing box. Moreover [§3 and Proposition 1(a)](https://arxiv.org/pdf/2211.02469#page=7) use smooth, localized weights on distinct vectors and the raw difference scaled by $M^{d-2}$. Thus both almost-everywhere pair correlation and a quantitative treatment of the critical scale have precedents.
+
+**What is added here.** For each admissible ratio the count has an explicit error bound simultaneously over the continuum $1\le L\le M^{d-2}$, with an arbitrary fixed joint Schwartz weight on the full signed lattice. The sign graphs are retained explicitly. A fixed critical-scale test would have to vary with $L/M^{d-2}$ to estimate this entire range, so a saving for a fixed test alone gives no such uniform constant. We make no claim of an improved exponent for the earlier mean-square statistic.
+
+The separate height estimate controls the product of inverse shortest row lengths to a power strictly larger than one on both time rays. [Kim, Marklof and Welsh, Theorem 1.3 and (1.14), pp. 5–6](https://arxiv.org/pdf/2601.03209#page=5) prove the corresponding estimate in dimension three under Diophantine assumptions and discuss higher dimensions. The pair-correlation results above do not state this moment bound. We obtain it for $d\ge4$ on the same set of ratios as the count, up to $M^{d-2+1/20}$. These comparisons concern the cited statements only. [M21](https://openquantumproblems.com/p/M21) concerns triple correlation on flat two-tori, outside this claim.
+
+### Construction of the exceptional set
+
+We use an auxiliary condition (G) to specify a common exceptional set. Its finite lists encode large values of the two tests in Section 4. We have no independent arithmetic characterization of their avoidance. Applying the almost-everywhere conclusion requires no enumeration. It does not decide membership for an individual ratio vector.
+
+Put $B=100(n+2)$. For positive integers $A$ and $k$, put $\ell=\lfloor k/B\rfloor$. List the vectors of integers $0\le p_i<A2^k$ in lexicographic order, retaining those for which **scoresQ** at $(n,\ell,p)$ is at least **thresholdInt** at $(n,\ell)$. Retain only the first $2^{\lfloor(D-\delta)k\rfloor}$ survivors, or all of them if fewer survive. Call this list $\mathcal P_{n,A,k}$. To be precise, even away from multiples of $B$, the evaluation argument is $p/2^{B\ell}$. Only multiples of $B$ are used for the pointwise estimates.
+
+**Condition (G).** For each positive integer $A$ and every sufficiently large $k$ depending on $A$, require
+
+$$
+  \forall p\in\mathcal P_{n,A,k},\qquad
+  \max_i |2^k r_i-p_i|\ \ge 1.
+$$
+
+Here **thresholdInt** is $\lceil (2^\ell)^{n-1/4}\rceil$. Appendix B specifies **scoresQ** completely. The lists are designed using rational models of the periodic tests below. They do not use $F$, $\psi$, the spectrum of the box to be tested, or an oracle for a real integral. The condition is costly to test even at a single scale. No claim is made that a familiar finite-type hypothesis suffices.
+
+Take $\mathcal E_d$ to be the set of positive ratios failing (G). For fixed $A,k$, the open forbidden cubes number at most $2^{(D-\delta)k}$ and have diameter $2^{1-k}$ in the sup metric. For $s>D-\delta$ their total $s$-cost over $k\ge K$ tends to zero by a geometric series. For each $A$ this covers the set failing the eventual exclusion. A countable union over $A$ proves that the exceptional set has Hausdorff dimension at most $D-\delta$. In particular (G) holds almost everywhere. The same ratios work simultaneously for every positive $x_d$ and all pairs of Schwartz weights. See [arithmeticDimension](ArithmeticDimension.lean) and [pc2091AlmostEverywhere](PC2091.lean).
+
+Sections 2–4 prove uniform bounds outside this set. Section 5 gives the height moment and Sections 6–7 derive the count. The appendices describe the corresponding Lean arguments.
 
 ## 2. The periodic tests
 
@@ -168,12 +186,14 @@ $$
 
 Since $1/(2B)>\delta$, eventually every mark survives the list cutoff, including the integer rounding of the exponent. The lower corner selected by $p_i=\lfloor 2^k r_i\rfloor$ satisfies $\max_i|2^k r_i-p_i|<1$. Condition (G) precludes its presence in that list for all sufficiently large $\ell$. This is the only point where the hypothesis on the specific ratios enters.
 
-Consequently $Z\le2E$. Moving any time endpoint by at most $h$ costs $o(1)$ by the supremum bound. We have proved, for every test,
+Consequently $Z\le2E$. Moving any time endpoint by at most $h$ costs $o(1)$ by the supremum bound. We have proved, for every product,
 
 $$
 \int_{t_0}^1 |P|\,dt\ll E,\qquad
 \sup_{1\le T\le 1+U}\left|\int_1^T(P-m_P)\,dt\right|\ll E. \tag{5}
 $$
+
+**Direct measure argument.** The almost-everywhere conclusion can also be seen without computing any list. For each fixed box the sum of the volumes in (4) over $\ell\ge\ell_0$ is $O_{d,A}(2^{-\ell_0/2})$. Outside a null limsup set, eventually $Z<E/2$ on every dyadic block. The same mesh-to-real endpoint argument gives (5), and taking a countable union over integer boxes suffices. This is a separate proof of the measure assertion. The list argument above additionally supplies the stated Hausdorff bound via Section 1 and is the route used in Lean.
 
 ## 5. Escape of mass
 
@@ -284,11 +304,11 @@ The formal definition also allows $A=0$, in which case the list is empty. Comput
 * For the polynomial test use rational pairs with ordinary complex addition and multiplication. Set $m=136(2R+1)^2/h$. Replace $\pi$ by $P_m=(4/m)\sum_{i=0}^{m-1}(1+(i/m)^2)^{-1}$. For each phase argument $s$ take $u=2P_m\{s\}/m$ and use $(1-u^2+iu)^m$. The integrand for $P_m$ has Lipschitz constant at most one before the multiplier 4. Thus $0\le P_m\le4$ and $|P_m-\pi|\le4/m$. For $|u|\le1$ the complex base has norm at most one and differs from $e^{iu}$ by at most $2u^2$. Telescoping the power costs at most $128/m$. The constant approximation costs at most $8/m$ more. Summing the errors and dividing by $N$ gives absolute error at most $h$ in the test. The reversal simply negates the argument.
 * Use left sums with step $h$ for the early integral, all long prefixes and every one-period mean. For the latter two calculations perform the complex sums, products and centering before taking the norm. For the early integral take the norm at each sample first. For a rational pair $(a,b)$ evaluate the norm as $h\lfloor\sqrt{(a^2+b^2)/h^2}\rfloor$. Maximize the resulting rational scores.
 
-For a uniform error check write $M_0=26N^2$, $L_0=(2+200\pi)N^4$ and $U_0=3N^{n+1}$. Each exact and sampled factor has norm at most $M_0$. Within a single step the factor error is bounded by $L_0Ah+h$. The product error is bounded by $R_0=dM_0^{d-1}(L_0Ah+h)$. The same bound works for the product of means by the one-period rule. The early integral has error at most $(R_0+h)U_0$, and every long prefix has error at most $2R_0U_0+h$. Since $3(R_0+h)U_0\le1$ eventually, **scoresAccurate** gives error at most one on the whole grid. The enormous bit sizes make actual enumeration impractical.
+For the uniform error check at the scales $k=B\ell$ used in Section 4, take $A\ge 2$ and write $M_0=26N^2$, $L_0=(2+200\pi)N^4$ and $U_0=3N^{n+1}$. Each exact and sampled factor has norm at most $M_0$. Within a single step the factor error is bounded by $L_0Ah+h$. The product error is bounded by $R_0=dM_0^{d-1}(L_0Ah+h)$. The same bound works for the product of means by the one-period rule. The early integral has error at most $(R_0+h)U_0$, and every long prefix has error at most $2R_0U_0+h$. Since $3(R_0+h)U_0\le1$ eventually, **scoresAccurate** gives error at most one on the whole grid. The enormous bit sizes make actual enumeration impractical.
 
 **ArithmeticRanks** reads positions in this particular list directly by their binary ranks. **arithmeticIff** identifies the resulting exclusion with (G). **arithmeticFull** proves full Lebesgue measure by taking the countable intersection over $A$. By the established packing and rank bounds, at scales $k=B\ell$ the truncation eventually loses no marks. Thus **rankEndpoints** proves (5) under (G) with no additional accuracy, rank-access or timing premise.
 
-**rectangularEscape** applies this result to the companion problem. The last coefficient is $b=x_d$, and the vector of the first $d-1$ coefficients is called $x$ in Lean. The input to (G) is $(x_i/b)_i$. **actualShortest** identifies the inverse shortest row length of each physical factor with the normalized maximum at scale $M/\sqrt{x_i}$ and argument $x_i\xi$. The comparison factor with the scale $N$ is at most $2/\sqrt{x_i}+\sqrt{x_i}$. **escapeIntegral** integrates the actual product raised to $1+\delta$ on the two-sided set with strict lower and weak upper cutoff. Evenness, the first moment and the time change $t=b\xi$ give, for all sufficiently large real $M$ and all $1\le L\le M^{d-2+1/20}$,
+**rectangularEscape** applies this result to the companion problem. In the paper $b=x_d$. The code places $b$ first, and the vector of the first $d-1$ coefficients is called $x$ in Lean. The input to (G) is $(x_i/b)_i$. **actualShortest** identifies the inverse shortest row length of each physical factor with the normalized maximum at scale $M/\sqrt{x_i}$ and argument $x_i\xi$. The comparison factor with the scale $N$ is at most $2/\sqrt{x_i}+\sqrt{x_i}$. **escapeIntegral** integrates the actual product raised to $1+\delta$ on the two-sided set with strict lower and weak upper cutoff. Evenness, the first moment and the time change $t=b\xi$ give, for all sufficiently large real $M$ and all $1\le L\le M^{d-2+1/20}$,
 
 $$
   L^{-1}\int_{M^{-21/20}<|\xi|\le L}\alpha_d^{1+\delta}\,d\xi
@@ -362,3 +382,5 @@ In Lean [coneSurface](SurfaceMeasure.lean) uses the chart definition of hypersur
 ### Conclusions
 
 [pc2091](PC2091.lean) combines the exact uniform bound with [rowMinimum](BoxOrbit.lean) and the two-sided escape estimate. For $L=M^{d-2}$ the two prefactors coincide. [criticalLittle](CriticalConstant.lean) proves the error divided by $M^d$ tends to zero with the displayed leading constant, also when the leading terms cancel.
+
+Finally [arithmeticFull](RationalCondition.lean) gives (G) almost everywhere. For $x_i=r_i b$ with $b>0$, the ratios in [pc2091](PC2091.lean) reduce to $r_i$. Applying the conditional theorem therefore yields [pc2091AlmostEverywhere](PC2091.lean) with no list hypothesis on the input. [arithmeticDimension](ArithmeticDimension.lean) bounds the dimension of the full complement of (G), hence also of its positive part. The corollary [pc2091Metric](../Metric.lean) takes the positive part of that complement as the common exceptional set. It combines the null measure, explicit dimension bound and both estimates in one statement.

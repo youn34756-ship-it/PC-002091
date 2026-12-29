@@ -1,14 +1,19 @@
-# PC-2091 · Critical-scale counting for rectangular boxes
+# PC-2091 · Quantitative almost-everywhere counting and escape of mass
 
-**Full solution candidate for expert review.** For every dimension d ≥ 4, a sufficient rational approximation condition yields the volume and sign-symmetry terms with error O(M^(2d−2−1/5)/L) up to L = M^(d−2). The same condition gives the requested product-height bound for β = 1 + 1/(1000d), η = θ = 1/20 and τ = 1/5.
+**Partial result for expert review.** In every dimension $d\ge4$, both conclusions below hold for Lebesgue-almost every positive ratio vector $r=(x_j/x_d)_{j<d}$. One exceptional set of Hausdorff dimension at most $d-1-1/(1000d)$ works for all positive rescalings and all fixed Schwartz weights.
+
+- **Count.** The cone and sign-symmetry terms have a combined absolute error $O_{x,F,\psi}(M^{2d-2-1/5}/L)$ uniformly over real $1\le L\le M^{d-2}$. At mean spacing the error is $O_{x,F,\psi}(M^{d-1/5})$.
+- **Escape of mass.** The two-sided product-height moment divided by $L$ is $O_x(1+M^{d-2-1/5}/L)$ uniformly over $1\le L\le M^{d-2+1/20}$, with $\beta=1+1/(1000d)$ and lower cutoff $M^{-21/20}$.
+
+**Scope of the revision.** We withdraw the full-solution claim in [#11521](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972). Condition (G) encodes exceptional cells by finite lists computed from the proof's tests. We have no independent arithmetic characterization or proof for a specified classical class of ratios. The [comparison in Section 1](submission/Proof.md#relation-to-earlier-results) explains the overlap with existing quantitative pair-correlation results.
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091) · [Proof and condition (G)](submission/Proof.md) · [Main theorem](submission/PC2091.lean) · [Expanded definitions](statement.txt) · [Development](log.md) · [Technical trace](trace/tools.jsonl)
 
-At each scale the forbidden numerators for simultaneous dyadic approximation are computed by a fixed rational algorithm. The lists are independent of the weights and the particular real ratios under test. Their construction uses rational versions of periodic exponential sums and a lattice test. The hypothesis holds for almost all ratios, with exceptional Hausdorff dimension at most d−1−1/(1000d). Testing the lists in large dimensions or at large scales is impractical. No assertion is made for every badly approximable ratio vector.
-
 ## Formal result
 
-[BoxCount.pc2091](submission/PC2091.lean) assumes d = n+2 with n ≥ 2, positive coefficients and [condition (G)](submission/RationalCondition.lean). The distinguished coefficient b is placed first in the code and last in the main written argument. Every coordinate stores the pair of entries from the two vectors. The result includes both estimates, convergence of the sums and main terms, and the critical little-o remainder. [BoxCount.pc2091AlmostEverywhere](submission/PC2091.lean) quantifies over all positive rescalings and all complex Schwartz weights after choosing the ratios outside a null set. [arithmeticDimension](submission/ArithmeticDimension.lean) proves the dimension bound.
+Start with [BoxCount.pc2091Metric](Metric.lean). This corollary states both estimates outside one null set with an explicit dimension bound. The statement has no (G) hypothesis. The original [BoxCount.pc2091AlmostEverywhere](submission/PC2091.lean) gives the almost-everywhere conclusion without specifying a dimension bound. With $d=n+2$ and $n\ge2$, for each positive $r$ outside that set the corollary gives `boxResult` for every $b=x_d>0$. This includes [the height bound](submission/EscapeTheorem.lean), summability, the geometric interpretation of both leading terms, [the uniform counting error and the critical limit](submission/CriticalConstant.lean). The constants may depend on the coefficients and, in the count, on the two weights. Lean places $b$ first and pairs the two entries of each coordinate. See [the expanded definitions](statement.txt).
+
+The conditional lemma [BoxCount.pc2091](submission/PC2091.lean) proves the two estimates under (G). [arithmeticFull](submission/RationalCondition.lean) removes that hypothesis almost everywhere and [arithmeticDimension](submission/ArithmeticDimension.lean) bounds the dimension of its exceptional set. The proof uses rational approximations to periodic sums and lattice heights. Enumeration at large scales is impractical. Section 4 also gives a direct measure argument on paper.
 
 To obtain the volume constant, the proof takes two limits of the same smoothed tube integral. Disjoint graphs over rotated coordinates cover the cone except for a set of zero surface measure including the vertex. The Euclidean surface element is defined in charts. Its weight is verified against the determinant of the Gram matrix of the chart derivatives. The lattice height is checked against the row norm of the actual matrix product.
 
@@ -19,12 +24,19 @@ Use Lean 4.35.0 and Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679 with the
 ```sh
 lake build > replay.txt 2>&1
 lake env lean Inspect.lean
+lake env lean Metric.lean
 python3 -I submission/check.py
-python3 -I audit.py replay.txt
+python3 -I audit.py --joint > Joint.lean
+lake env lean Joint.lean > joint.txt
+python3 -I audit.py replay.txt joint.txt
 python3 -I audit.py
 ```
 
-Start with a fresh project build directory. The audit checks theorem names and permitted axiom reports, and reads both saved logs by default. The [direct Lean log](check_output.txt) gives the module order and the finite evaluations reproduced in [log.md](log.md). The independent [Lake log](lake_output.txt) starts from a second empty project directory. Both builds use the same pinned dependency cache. Each covered all 214 modules and 675 theorem reports. The finite Python diagnostics check small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. The formal conclusions come from the Lean proofs. This V6 problem has no official checking program and requires expert review.
+The library has 214 modules and 675 theorem reports. [Metric.lean](Metric.lean) is a separate client of the library. Its [two checks and kernel replay](metric_output.txt) are recorded separately. The generated Joint.lean checks that all library modules can be imported together. For a clean reproduction start with a fresh project build directory.
+
+With no arguments the audit reads the [joint axiom reports](direct-axioms.txt) and [incremental Lake build](lake-revision.txt) for this revision. It checks names and allowed axioms, then checks the two saved reports for the corollary. The [original direct log](check_output.txt) and [original Lake log](lake_output.txt) predate a name change in the standalone Assembly module. See the [revision log](log.md#revision-for-11521).
+
+The finite Python diagnostics check small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. The formal conclusions come from the Lean proofs. This V6 problem has no official checking program and requires expert review.
 
 ## Guide to the proof
 
@@ -66,12 +78,12 @@ Start with a fresh project build directory. The audit checks theorem names and p
 | [AreaIntegral](submission/AreaIntegral.lean) and [SurfaceSupport](submission/SurfaceSupport.lean) | Surface normalization, integrability, exceptional null set and geometry |
 | [ArithmeticDimension](submission/ArithmeticDimension.lean) | Hausdorff dimension of the exceptional ratios |
 | [BoxOrbit](submission/BoxOrbit.lean) | Matrix product, determinant and shortest nonzero row |
-| [CriticalConstant](submission/CriticalConstant.lean) and [PC2091](submission/PC2091.lean) | Both leading coefficients, power saving, little-o limit and full theorem |
+| [CriticalConstant](submission/CriticalConstant.lean) and [PC2091](submission/PC2091.lean) | Both leading coefficients, power saving, little-o limit and almost-everywhere theorem |
 
-Appendices A–C of the [manuscript](submission/Proof.md) detail the analytical estimates used by Lean, the exact rational arithmetic and the surface density. The log retains earlier experiments with a different restriction (R). The submission and its formal claims use (G) throughout.
+Appendices A–C of the [manuscript](submission/Proof.md) detail the analytical estimates used by Lean, the exact rational arithmetic and the surface density. The log retains earlier experiments with a different restriction (R). The Lean proof uses (G) as an intermediate condition.
 
 ## References and tools
 
-[Kim, Marklof and Welsh](https://arxiv.org/abs/2601.03209) provide the three-dimensional context. [Blomer and Li](https://arxiv.org/abs/2211.02469) treat random diagonal forms. The [broader Berry–Tabor question](https://openquantumproblems.com/p/M21) is outside this claim.
+[Kim, Marklof and Welsh](https://arxiv.org/pdf/2601.03209) give the three-dimensional height estimate (Theorem 1.3) and describe VanderKam’s results for flat tori (§1.1). [Blomer and Li](https://arxiv.org/pdf/2211.02469) already give power-saving mean-square estimates and almost-everywhere pair correlation for diagonal forms (Theorems 2 and 5, §3). The [broader Berry–Tabor question](https://openquantumproblems.com/p/M21) is outside this claim.
 
 Tools used include OpenAI Codex (GPT-6), GitHub CLI, pdftotext, Lean, Mathlib and Python.

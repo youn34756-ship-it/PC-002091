@@ -42,12 +42,12 @@ theorem assemble {S L W volume diag mean central outer removed tail E F G H : �
   rw [abs_mul,abs_of_nonneg (div_nonneg hw hl.le)]
   exact mul_le_mul_of_nonneg_left aux (div_nonneg hw hl.le)
 
-theorem critical {M : ℝ} (d : ℕ) (hm : 0 < M) :
+theorem criticalScaleCancellation {M : ℝ} (d : ℕ) (hm : 0 < M) :
     M^d/M^(d-2)*M^(d-2) = M^d := by
   exact div_mul_cancel₀ _ (by positivity)
 
 #print axioms byParts
 #print axioms boundedVariation
 #print axioms assemble
-#print axioms critical
+#print axioms criticalScaleCancellation
 end BoxCount

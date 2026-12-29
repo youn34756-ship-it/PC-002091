@@ -1,5 +1,17 @@
 # Research log · PC-2091
 
+## Revision for 11521
+
+29 December 2026 UTC. In response to [the review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972), the claim is now a quantitative almost-everywhere partial result for both questions. Earlier entries describe intermediate hypotheses. In particular the 26 December comment about algebraic ratios is not a result about (G).
+
+- Compared the task with the expanded Lean definitions, checked the common exceptional set, the two ranges of real windows, the power saving and the shortest-row normalization. The paper now also explains the direct summable-volume argument separately from the Lean route.
+- Read [Kim, Marklof and Welsh](https://arxiv.org/pdf/2601.03209), especially their account of VanderKam in §1.1 and their Theorem 1.3, and [Blomer and Li](https://arxiv.org/pdf/2211.02469), Theorems 2 and 5 and §3. Section 1 now identifies the previous quantitative result as well as the differences in test functions, scale uniformity and height moments.
+- Compared the original 214 library sources with the previous builds, recompiled PC2091.lean and checked the output of Inspect.lean against statement.txt. Added [Metric.lean](Metric.lean) to state the common null set, its dimension bound and the two estimates together. Checked this corollary against both existing library builds and replayed it with leanchecker. See [the separate output](metric_output.txt). The original audit counts do not include this client file.
+- An additional joint import exposed a collision between a standalone lemma in Assembly and a definition in MeanSpacing, both called BoxCount.critical. Assembly is outside the imports of PC2091. Renamed only that lemma and its axiom query to criticalScaleCancellation. The proof terms and the public theorem statements are unchanged. Recompiled Assembly, imported all 214 modules together and recorded fresh axiom reports. Repeated the Lake build using its cache for unchanged files and checked Metric.lean again. The original build logs are retained as historical records.
+- Ran the updated audit and the finite Python tests. The two logs each cover 675 library theorems. Both checks of the corollary report only propext, Classical.choice and Quot.sound. These are local checks. The problem is subject to expert review.
+
+## Original development
+
 UTC, 26 December 2026. [Technical trace](trace/tools.jsonl) consists of selected tool inputs and outputs. Some code excerpts use session-local helpers. The final files and compilation log are supplied for direct verification.
 
 - 19:53–19:55. Checked the question and prior submissions and read the three-dimensional source. Identified the need for a bound on the entire weighted time range, including the sign-symmetry term. Chose to normalize one coordinate and integrate over the other ratios.

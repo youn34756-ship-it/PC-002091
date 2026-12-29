@@ -1,0 +1,12 @@
+Direct build imports
+lean -j4 -o Metric.olean Metric.lean
+leanchecker -v Metric
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'BoxCount.pc2091Metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Metric
+Metric kernel replay passed.
+
+Lake build imports
+lake env lean Metric.lean
+'BoxCount.pc2091Metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lake build import and corollary passed.

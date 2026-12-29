@@ -1,8 +1,8 @@
-# Quantitative almost-everywhere counting and escape of mass for rectangular boxes
+# Critical-scale counting and escape of mass for rectangular boxes
 
 ## 1. Statement
 
-**Partial result for [PC-2091](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091).** We prove both estimates for Lebesgue-almost every positive ratio vector in each dimension $d\ge4$. The question of a classical Diophantine hypothesis implying these estimates remains open here. In particular we do not establish them for all badly approximable vectors or certify any specified algebraic vector.
+**Two results for [PC-2091](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091).** The estimates below hold on a common set of full measure. The [explicit family theorem](ExplicitFamily.md) also gives a specified vector in every dimension and an injectively parametrized family of simultaneously and individually badly approximable ratios for which the same bounds hold without any exceptional parameters. The family is built using the finite lists below. We do not assert that bad approximability alone suffices or establish the estimates for a prescribed algebraic vector.
 
 ### Quantitative almost-everywhere theorem
 
@@ -48,7 +48,7 @@ The separate height estimate controls the product of inverse shortest row length
 
 ### Construction of the exceptional set
 
-We use an auxiliary condition (G) to specify a common exceptional set. Its finite lists encode large values of the two tests in Section 4. We have no independent arithmetic characterization of their avoidance. Applying the almost-everywhere conclusion requires no enumeration. It does not decide membership for an individual ratio vector.
+We use an auxiliary condition (G) to specify a common exceptional set. Its finite lists encode large values of the two tests in Section 4. An [explicit recursion](ExplicitFamily.md#3-recursion) certifies particular vectors that avoid them. We have no independent arithmetic characterization of all vectors that avoid them. Applying the almost-everywhere conclusion requires no enumeration. It does not decide membership for an individual ratio vector.
 
 Put $B=100(n+2)$. For positive integers $A$ and $k$, put $\ell=\lfloor k/B\rfloor$. List the vectors of integers $0\le p_i<A2^k$ in lexicographic order, retaining those for which **scoresQ** at $(n,\ell,p)$ is at least **thresholdInt** at $(n,\ell)$. Retain only the first $2^{\lfloor(D-\delta)k\rfloor}$ survivors, or all of them if fewer survive. Call this list $\mathcal P_{n,A,k}$. To be precise, even away from multiples of $B$, the evaluation argument is $p/2^{B\ell}$. Only multiples of $B$ are used for the pointwise estimates.
 

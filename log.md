@@ -1,5 +1,14 @@
 # Research log · PC-2091
 
+## Explicit family for 11521
+
+29 December 2026 UTC. The earlier revision below concerned the almost-everywhere theorem. The present extension addresses the option of supplying a concrete class in the [review of #11521](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972).
+
+- Derived a uniform upper bound for the number of rational centers in each block using only the list cutoff. With a finite sum over future levels, a retained parent admits at least two distinct children. The recursion needs no knowledge of an infinite continuation. The classical simultaneous and coordinatewise inequalities are additional properties of the constructed family. They are not claimed sufficient on their own.
+- Added a simultaneous rational exclusion to the initial coordinatewise construction. A pigeonhole argument on the fractional parts of linear forms puts all nearby rationals of small denominator on one hyperplane. Shifting into an appropriate orthant keeps a whole grid away from that plane. See [the written proof](submission/ExplicitFamily.md) and [the formal statement](submission/BoxFamily/Criterion.lean). Checked the standard definition in [Broderick et al., (1.3)](https://arxiv.org/pdf/1106.1621#page=1).
+- Checked both the uniform individual bounds and the dimension-dependent simultaneous exponent. Proved that every binary sequence yields a vector, different sequences give different vectors, the all-zero choice satisfies (G), and the original conditional theorem applies for all positive scalings. The finite-check lemmas replace infinite numerator searches with nearest-integer tests at the permitted denominators. The exact comparison procedure is described on paper. The file uses real-valued objects in Lean and has no numerical runtime claim.
+- Kept the 214 original library modules intact. Added 11 modules under submission/BoxFamily. Listed all new module roots in Lake after the first configuration omitted intermediate imports. Checked the new files with Lean directly against the earlier library and prepared the combined Lake and joint-import checks. The base and extension reports are counted separately by audit.py. The independent direct and Lake joint imports agreed on all 675 base and 64 extra theorem reports. A further local Lean kernel replay checked 2,106 declarations from 226 project modules, including the separate metric client, over 36 external imports. This replay checked project declarations over the installed dependencies. It was not an official checker run.
+
 ## Revision for 11521
 
 29 December 2026 UTC. In response to [the review](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972), the claim is now a quantitative almost-everywhere partial result for both questions. Earlier entries describe intermediate hypotheses. In particular the 26 December comment about algebraic ratios is not a result about (G).

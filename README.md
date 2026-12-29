@@ -1,17 +1,23 @@
-# PC-2091 · Quantitative almost-everywhere counting and escape of mass
+# PC-2091 · Critical-scale counting and escape of mass for rectangular boxes
 
-**Partial result for expert review.** In every dimension $d\ge4$, both conclusions below hold for Lebesgue-almost every positive ratio vector $r=(x_j/x_d)_{j<d}$. One exceptional set of Hausdorff dimension at most $d-1-1/(1000d)$ works for all positive rescalings and all fixed Schwartz weights.
+**Explicit family.** For each $d\ge4$ and every binary sequence, the [construction](submission/ExplicitFamily.md) gives positive ratios satisfying (G), with individual and simultaneous bad-approximation bounds. Distinct sequences give distinct vectors. Taking all bits zero specifies one vector per dimension. Both estimates below hold for **every** sequence and every common positive rescaling. See [PCBoxes.answer, family and oneExample](submission/BoxFamily/Criterion.lean).
+
+The construction uses finite numerator lists and is computationally impractical. It proves that an explicit subclass of badly approximable vectors satisfies (G). Whether a standard bad-approximation condition alone suffices remains open here.
+
+**Almost-everywhere result.** In every dimension $d\ge4$, both conclusions below hold for Lebesgue-almost every positive ratio vector $r=(x_j/x_d)_{j<d}$. One exceptional set of Hausdorff dimension at most $d-1-1/(1000d)$ works for all positive rescalings and all fixed Schwartz weights.
 
 - **Count.** The cone and sign-symmetry terms have a combined absolute error $O_{x,F,\psi}(M^{2d-2-1/5}/L)$ uniformly over real $1\le L\le M^{d-2}$. At mean spacing the error is $O_{x,F,\psi}(M^{d-1/5})$.
 - **Escape of mass.** The two-sided product-height moment divided by $L$ is $O_x(1+M^{d-2-1/5}/L)$ uniformly over $1\le L\le M^{d-2+1/20}$, with $\beta=1+1/(1000d)$ and lower cutoff $M^{-21/20}$.
 
-**Scope of the revision.** We withdraw the full-solution claim in [#11521](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972). Condition (G) encodes exceptional cells by finite lists computed from the proof's tests. We have no independent arithmetic characterization or proof for a specified classical class of ratios. The [comparison in Section 1](submission/Proof.md#relation-to-earlier-results) explains the overlap with existing quantitative pair-correlation results.
+**Scope of the revision.** The [review of #11521](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972) requested a concrete class and a literature comparison. The [new theorem](submission/ExplicitFamily.md) supplements the almost-everywhere result. [Section 1](submission/Proof.md#relation-to-earlier-results) distinguishes the uniform real-window estimate and the longer height-moment range from prior pair-correlation estimates.
 
 [Problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-2091) · [Proof and condition (G)](submission/Proof.md) · [Main theorem](submission/PC2091.lean) · [Expanded definitions](statement.txt) · [Development](log.md) · [Technical trace](trace/tools.jsonl)
 
 ## Formal result
 
-Start with [BoxCount.pc2091Metric](Metric.lean). This corollary states both estimates outside one null set with an explicit dimension bound. The statement has no (G) hypothesis. The original [BoxCount.pc2091AlmostEverywhere](submission/PC2091.lean) gives the almost-everywhere conclusion without specifying a dimension bound. With $d=n+2$ and $n\ge2$, for each positive $r$ outside that set the corollary gives `boxResult` for every $b=x_d>0$. This includes [the height bound](submission/EscapeTheorem.lean), summability, the geometric interpretation of both leading terms, [the uniform counting error and the critical limit](submission/CriticalConstant.lean). The constants may depend on the coefficients and, in the count, on the two weights. Lean places $b$ first and pairs the two entries of each coordinate. See [the expanded definitions](statement.txt).
+For the deterministic statement start with [Criterion](submission/BoxFamily/Criterion.lean). [Explicit](submission/BoxFamily/Explicit.lean) builds paths, [Limits](submission/BoxFamily/Limits.lean) proves (G) and the one-coordinate bounds, [Addresses](submission/BoxFamily/Addresses.lean) proves integrality and injectivity and [Together](submission/BoxFamily/Together.lean) proves simultaneous bad approximability. These theorems apply the original conditional result directly.
+
+For the metric statement see [BoxCount.pc2091Metric](Metric.lean). This corollary states both estimates outside one null set with an explicit dimension bound. The statement has no (G) hypothesis. The original [BoxCount.pc2091AlmostEverywhere](submission/PC2091.lean) gives the almost-everywhere conclusion without specifying a dimension bound. With $d=n+2$ and $n\ge2$, for each positive $r$ outside that set the corollary gives `boxResult` for every $b=x_d>0$. This includes [the height bound](submission/EscapeTheorem.lean), summability, the geometric interpretation of both leading terms, [the uniform counting error and the critical limit](submission/CriticalConstant.lean). The constants may depend on the coefficients and, in the count, on the two weights. Lean places $b$ first and pairs the two entries of each coordinate. See [the expanded definitions](statement.txt).
 
 The conditional lemma [BoxCount.pc2091](submission/PC2091.lean) proves the two estimates under (G). [arithmeticFull](submission/RationalCondition.lean) removes that hypothesis almost everywhere and [arithmeticDimension](submission/ArithmeticDimension.lean) bounds the dimension of its exceptional set. The proof uses rational approximations to periodic sums and lattice heights. Enumeration at large scales is impractical. Section 4 also gives a direct measure argument on paper.
 
@@ -32,9 +38,9 @@ python3 -I audit.py replay.txt joint.txt
 python3 -I audit.py
 ```
 
-The library has 214 modules and 675 theorem reports. [Metric.lean](Metric.lean) is a separate client of the library. Its [two checks and kernel replay](metric_output.txt) are recorded separately. The generated Joint.lean checks that all library modules can be imported together. For a clean reproduction start with a fresh project build directory.
+The base library has 214 modules with 675 theorem reports. The explicit construction adds 11 modules with 64 theorem reports. [Metric.lean](Metric.lean) remains a separate client. The generated Joint.lean imports all library modules together. For a clean reproduction start with an empty project build directory and the pinned dependencies.
 
-With no arguments the audit reads the [joint axiom reports](direct-axioms.txt) and [incremental Lake build](lake-revision.txt) for this revision. It checks names and allowed axioms, then checks the two saved reports for the corollary. The [original direct log](check_output.txt) and [original Lake log](lake_output.txt) predate a name change in the standalone Assembly module. See the [revision log](log.md#revision-for-11521).
+The default audit reads the [direct base reports](direct-axioms.txt), [direct construction reports](explicit-direct.txt) and [Lake build](explicit-lake.txt). It checks the two [saved reports](metric_output.txt) for the metric corollary separately. Earlier logs are historical records.
 
 The finite Python diagnostics check small Fourier sums, diagonal means, lattice candidates and weighted kernel inequalities. The formal conclusions come from the Lean proofs. This V6 problem has no official checking program and requires expert review.
 

@@ -1,0 +1,94 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -j3 -o BoxFamily/Budget.olean BoxFamily/Budget.lean
+'PCBoxes.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Normals.olean BoxFamily/Normals.lean
+'PCBoxes.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.onPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Sides.olean BoxFamily/Sides.lean
+'PCBoxes.radix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.radix_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.rad_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.chosenSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.hasSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.facesExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.faceFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/BaseGeometry.olean BoxFamily/BaseGeometry.lean
+'PCBoxes.closeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Shadows.olean BoxFamily/Shadows.lean
+'PCBoxes.shadow_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.shadow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.active_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.active_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.children_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.mass_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/NextStep.olean BoxFamily/NextStep.lean
+'PCBoxes.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.digit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Limits.olean BoxFamily/Limits.lean
+'PCBoxes.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.badly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.good_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Explicit.olean BoxFamily/Explicit.lean
+'PCBoxes.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.validDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.explicitResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Addresses.olean BoxFamily/Addresses.lean
+'PCBoxes.radix_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.evenBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.integerCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Together.olean BoxFamily/Together.lean
+'PCBoxes.chosenGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.size_geometric' depends on axioms: [propext]
+'PCBoxes.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j3 -o BoxFamily/Criterion.olean BoxFamily/Criterion.lean
+PCBoxes.answer {n : ℕ} {r : Ratios (n + 1)} (hn : 2 ≤ n) (t : rationalTest r) :
+  (∀ (i : Fin (n + 1)), 0 < r i) ∧
+    (∀ (i : Fin (n + 1)) (q : ℕ), 0 < q → ∀ (p : ℤ), 1 / (16 * radix (n + 1) * ↑q ^ 2) ≤ |r i - ↑p / ↑q|) ∧
+      simultaneous r ∧ arithmeticCondition r ∧ ∀ (b : ℝ), 0 < b → boxResult (fun i => r i * b) b
+PCBoxes.family {n : ℕ} (hn : 2 ≤ n) :
+  Function.Injective (exampleRatios n) ∧
+    ∀ (bits : ℕ → Bool),
+      have r := exampleRatios n bits;
+      rationalTest r ∧ simultaneous r ∧ arithmeticCondition r ∧ ∀ (b : ℝ), 0 < b → boxResult (fun i => r i * b) b
+def PCBoxes.simultaneous : {D : ℕ} → Ratios D → Prop :=
+fun {D} r =>
+  ∀ (q : ℕ),
+    0 < q → ∀ (a : Fin D → ℤ), ∃ i, 1 ≤ (32 * radix D * |r i - ↑(a i) / ↑q|) ^ D * (2 * (↑D + 1) * ↑q) ^ (D + 1)
+PCBoxes.oneExample {n : ℕ} (hn : 2 ≤ n) :
+  rationalTest (canonical n) ∧
+    simultaneous (canonical n) ∧
+      arithmeticCondition (canonical n) ∧ ∀ (b : ℝ), 0 < b → boxResult (fun i => canonical n i * b) b
+'PCBoxes.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.oneExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.clearFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.freeFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.pc2091Metric' depends on axioms: [propext, Classical.choice, Quot.sound]

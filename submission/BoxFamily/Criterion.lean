@@ -103,6 +103,70 @@ theorem freeFinite {D s : ℕ} (x : Ratios D) (b : Fin D → Bool) :
   rw [abs_sub_comm]
   exact e.trans (closest hq _ _)
 
+/-- Only the first s bits are used for a center at level s. -/
+def padZero {s : ℕ} (a : Fin s → Bool) (j : ℕ) :=
+  if hj : j < s then a ⟨j,hj⟩ else false
+
+def levelTest (r : Ratios (n+1)) : Prop :=
+  ∀ t : ℕ,
+    ∃ a : Fin t → Bool, ∀ i, |r i-orbit n (padZero a) t i| ≤ rad (n+1) t
+
+theorem allLevels (n : ℕ) (bits : ℕ → Bool) : levelTest (exampleRatios n bits) := by
+  intro t
+  let w : Fin t → Bool := fun i => bits i
+  have e : orbit n (padZero w) t = orbit n bits t := by
+    apply common
+    intro j hj
+    simp [padZero,hj,w]
+  refine ⟨w,fun i => ?_⟩
+  rw [e]
+  exact encloses (follows n bits) i t
+
+theorem effective {r : Ratios (n+1)} (l : levelTest r) (A k : ℕ)
+    (hk : width (n+1)*max (horizon (n+1)) A ≤ k) :
+    ∀ z ∈ numeratorList n A k, ∃ i, 1 ≤ |(2:ℝ)^k*r i - z i| := by
+  let b := width (n+1)
+  have hb : 0 < b := by have : 10 ≤ b := wide _;omega
+  let t := k/b
+  have v : max (horizon (n+1)) A ≤ t := (Nat.le_div_iff_mul_le hb).mpr (by rw [mul_comm];exact hk)
+  have u := (max_le_iff.mp v)
+  obtain ⟨w,near⟩ := l t
+  let Y := orbit n (padZero w)
+  have g : score t (Y t) < 1 := (run n (padZero w) t).property
+  intro z hz
+  have m : center k z ∈ points n t := by
+    unfold points
+    apply mem_biUnion.mpr
+    refine ⟨k%b,mem_range.mpr (Nat.mod_lt k hb),mem_biUnion.mpr ⟨A,mem_range.mpr (by omega),?_⟩⟩
+    have j : width (n+1)*t + k % b = k := by
+      rw [add_comm];exact Nat.mod_add_div k b
+    rw [j]
+    exact mem_image.mpr ⟨z,List.mem_toFinset.mpr hz,rfl⟩
+  by_contra! f
+  apply exclusion t (Y t) g u.1 _ m
+  intro i
+  have h : |r i-center k z i| < 1/(2:ℝ)^k :=
+    lt_of_not_ge (fun e => (not_le.mpr (f i)) ((cornerDistance k (z i) (r i)).mp e))
+  have d : 1/(2:ℝ)^k ≤ rad (n+1) t := by
+    unfold rad radix
+    rw [←pow_mul]
+    exact div_le_div_of_nonneg_left (by norm_num) (by positivity)
+      (pow_le_pow_right₀ (by norm_num) (Nat.mul_div_le k b))
+  have a := near i
+  change |r i-Y t i| ≤ _ at a
+  rw [abs_sub_comm] at a
+  linarith [abs_sub_le (Y t i) (r i) (center k z i)]
+
+theorem directTest {r : Ratios (n+1)} (hn : 2 ≤ n) (pos : ∀ i, 0 < r i) (h : levelTest r)
+    (b : ℝ) (hb : 0 < b) : boxResult (fun i => r i*b) b := by
+  apply pc2091 hn (fun i => mul_pos (pos i) hb) hb
+  rw [show ratios (fun i => r i*b) b = r by funext i;exact mul_div_cancel_right₀ _ hb.ne']
+  intro A
+  filter_upwards [eventually_ge_atTop (width (n+1)*max (horizon (n+1)) A)] with k hk
+  exact effective h A k hk
+
+#check directTest
+#print levelTest
 #check answer
 #check family
 #print simultaneous
@@ -115,4 +179,7 @@ theorem freeFinite {D s : ℕ} (x : Ratios D) (b : Fin D → Bool) :
 #print axioms closest
 #print axioms clearFinite
 #print axioms freeFinite
+#print axioms allLevels
+#print axioms effective
+#print axioms directTest
 end PCBoxes

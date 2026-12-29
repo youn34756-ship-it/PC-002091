@@ -66,6 +66,10 @@ lean -j3 -o BoxFamily/Together.olean BoxFamily/Together.lean
 'PCBoxes.size_geometric' depends on axioms: [propext]
 'PCBoxes.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 lean -j3 -o BoxFamily/Criterion.olean BoxFamily/Criterion.lean
+PCBoxes.directTest {n : ℕ} {r : Ratios (n + 1)} (hn : 2 ≤ n) (pos : ∀ (i : Fin (n + 1)), 0 < r i) (h : levelTest r)
+  (b : ℝ) (hb : 0 < b) : boxResult (fun i => r i * b) b
+def PCBoxes.levelTest : {n : ℕ} → Ratios (n + 1) → Prop :=
+fun {n} r => ∀ (t : ℕ), ∃ a, ∀ (i : Fin (n + 1)), |r i - orbit n (padZero a) t i| ≤ rad (n + 1) t
 PCBoxes.answer {n : ℕ} {r : Ratios (n + 1)} (hn : 2 ≤ n) (t : rationalTest r) :
   (∀ (i : Fin (n + 1)), 0 < r i) ∧
     (∀ (i : Fin (n + 1)) (q : ℕ), 0 < q → ∀ (p : ℤ), 1 / (16 * radix (n + 1) * ↑q ^ 2) ≤ |r i - ↑p / ↑q|) ∧
@@ -91,4 +95,7 @@ PCBoxes.oneExample {n : ℕ} (hn : 2 ≤ n) :
 'PCBoxes.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PCBoxes.clearFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PCBoxes.freeFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.allLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCBoxes.directTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoxCount.pc2091Metric' depends on axioms: [propext, Classical.choice, Quot.sound]

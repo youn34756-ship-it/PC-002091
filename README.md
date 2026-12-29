@@ -1,5 +1,7 @@
 # PC-2091 · Critical-scale counting and escape of mass for rectangular boxes
 
+**Sufficient arithmetic condition.** Let $D=d-1$ and $R=2^{10000d^2}$. For every $s\ge0$ require $\|R^s r-p\|_\infty\le 1$ for some integer numerator $p$ in the [finite set $C_s$](submission/ExplicitFamily.md#a-sufficient-condition-in-terms-of-finite-sets-of-numerators). The [directTest theorem](submission/BoxFamily/Criterion.lean) proves both estimates for positive ratios satisfying this condition.
+
 **Explicit family.** For each $d\ge4$ and every binary sequence, the [construction](submission/ExplicitFamily.md) gives positive ratios satisfying (G), with individual and simultaneous bad-approximation bounds. Distinct sequences give distinct vectors. Taking all bits zero specifies one vector per dimension. Both estimates below hold for **every** sequence and every common positive rescaling. See [PCBoxes.answer, family and oneExample](submission/BoxFamily/Criterion.lean).
 
 The construction uses finite numerator lists and is computationally impractical. It proves that an explicit subclass of badly approximable vectors satisfies (G). Whether a standard bad-approximation condition alone suffices remains open here.
@@ -38,7 +40,7 @@ python3 -I audit.py replay.txt joint.txt
 python3 -I audit.py
 ```
 
-The base library has 214 modules with 675 theorem reports. The explicit construction adds 11 modules with 64 theorem reports. [Metric.lean](Metric.lean) remains a separate client. The generated Joint.lean imports all library modules together. For a clean reproduction start with an empty project build directory and the pinned dependencies.
+The base library has 214 modules with 675 theorem reports. The explicit construction adds 11 modules with 67 theorem reports. [Metric.lean](Metric.lean) remains a separate client. The generated Joint.lean imports all library modules together. For a clean reproduction start with an empty project build directory and the pinned dependencies.
 
 The default audit reads the [direct base reports](direct-axioms.txt), [direct construction reports](explicit-direct.txt) and [Lake build](explicit-lake.txt). It checks the two [saved reports](metric_output.txt) for the metric corollary separately. Earlier logs are historical records.
 

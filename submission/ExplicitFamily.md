@@ -62,18 +62,21 @@ Start at $x^{(0)}=(2,\ldots,2)$. Given $x=x^{(s)}$ with $P_s(x)<1$, write $\rho=
 2. Try sign vectors in lexicographic order, negative before positive. Use the first $v=u+\varepsilon\rho/8$ with $\|v-p/q\|_\infty\ge\rho/8$ for every integer vector $p$ and $1\le q$ with $2(D+1)q\le K^D$.
 3. In the grid $a\in\{0,\ldots,J-1\}^D$ retain precisely those $a$ for which $P_{s+1}(v+8\rho_{s+1}a)<1$. Use the lexicographically first retained digit if $\omega_s=0$ and the last if $\omega_s=1$. Set $x^{(s+1)}=v+8\rho_{s+1}a$.
 
-Every comparison is rational. For a proposed point and a fixed denominator it suffices to check nearest integers coordinatewise, including ties. [clearFinite and freeFinite](BoxFamily/Criterion.lean) prove that these finite checks are equivalent to the full rational exclusions. The lists are defined by bounded calculations before applying them to the candidate. Thus the first $s$ bits determine $x^{(s)}$ by a terminating, albeit very large, arithmetic computation. The Lean files use real embeddings and classical finite-set selection to express the construction. They do not provide an efficient executable implementation.
+Every comparison is rational. For a proposed point and a fixed denominator it suffices to check nearest integers coordinatewise, including ties. [clearFinite and freeFinite](BoxFamily/Criterion.lean) prove that these finite checks are equivalent to the full rational exclusions. The lists are defined by bounded calculations before applying them to the candidate. Thus the first $s$ bits determine $x^{(s)}$ by a terminating, albeit very large, arithmetic computation. Every computable bit stream, in particular the all-zero stream, yields a computable real vector by the error bound below. No computability assertion is made for an arbitrary infinite bit stream. The Lean files use real embeddings and classical finite-set selection to express the construction. They do not provide an efficient executable implementation.
 
 The closed cubes of radius $\rho_s$ about the successive centers are nested. Indeed $8J/R=1/16$, so the displacement is at most $(1/2+1/8+1/16)\rho_s$, and $\rho_{s+1}\le\rho_s/128$. The unique common point is $r(\omega)$. Each prefix gives a certified error at most $\rho_s$.
 
-Equivalently a sufficient arithmetic hypothesis on $r$ is the following simultaneous approximation condition. For a single bit stream $\omega$ require at every $s$
+### A sufficient condition in terms of finite sets of numerators
+
+Let $C_s$ consist of the $2^s$ integer vectors $R^s x^{(s)}(e)$ obtained from the words $e\in\{0,1\}^s$. These are integers since $8\mid R$ and the shifts in step 3 are integral multiples of $\rho_{s+1}$. For the given positive ratios $r=(x_i/x_d)_{i<d}$ impose the following condition.
 
 $$
- |R^s r_i-P_{s,i}(\omega)|\le 1 \quad(1\le i\le D),
- \qquad P_{s,i}(\omega)=R^s x_i^{(s)}\in\mathbb Z .
+ \forall s\ge0\quad\exists p\in C_s\quad\|R^s r-p\|_\infty\le1. \tag{F}
 $$
 
-The centers are integral at this denominator since $8\mid R$ and the shifts in step 3 are integral multiples of $\rho_{s+1}$. For fixed bits these inequalities determine the limit uniquely. Conversely, a vector meeting these inequalities for one common bit stream equals the corresponding output, by letting $s$ tend to infinity. The integer numerators here are computed from the prefix alone. Fixing all bits to zero removes even the bit-stream parameter. See [Addresses](BoxFamily/Addresses.lean) and [Criterion](BoxFamily/Criterion.lean).
+Each level uses only a finite union of closed rational cubes. It requires no input bit stream, asymptotic count, or integral involving the ratios under test. The construction of $C_s$ uses the finite lists in Section 2. The argument in Section 6 deduces (G) directly from (F), with a uniform threshold. See [levelTest, allLevels, effective and directTest](BoxFamily/Criterion.lean), where the same inequalities are divided by $R^s$. Extending a finite word by zeros has no effect on its center, by [common](BoxFamily/Addresses.lean).
+
+For completeness, the levelwise formulation and the single-stream formulation in [rationalTest](BoxFamily/Criterion.lean) give exactly the same family. At the first differing bit, two children have disjoint closed cubes by Section 5. All descendants stay in their respective cubes. Thus there is at most one admissible word at each level for a given $r$. By nesting, the words given by (F) must be compatible and define one stream. Conversely, the limit for any stream is in its cube at every level. The [integerCenters](BoxFamily/Addresses.lean) and [identify](BoxFamily/Criterion.lean) lemmas give the integer representation and uniqueness of the limit for fixed bits.
 
 **First prefix.** At $s=0$ the denominator ranges in steps 1 and 2 are empty. Thus $u_i=3/2$ and $v_i=11/8$. At level 1 the first group of forbidden levels contributes zero and the new group costs at most $1/4$ by Section 5. Every digit is available. Consequently the all-zero example has $|r_i-11/8|\le R^{-1}$ for all $i$. This deduction uses the score bound and does not require executing the full list generator.
 
@@ -109,7 +112,7 @@ by Section 2. A rejected child therefore costs at least $3/4$ in the old sum. If
 
 ## 6. Consequences for the resulting ratios
 
-**Condition (G).** Fix any $A$. For every sufficiently large $k$, set $t=\lfloor k/w\rfloor\ge\max(A,H)$. If $p\in\mathcal P_{n,A,k}$ satisfied $\|2^{-k}p-r\|_\infty<2^{-k}$, then $y=2^{-k}p\in W_t$ and
+**Condition (G).** Fix any $A$. For every $k\ge w\max(H,A)$ set $t=\lfloor k/w\rfloor\ge\max(A,H)$. Choose any level-$t$ center $x^{(t)}$ allowed by (F). Its score is strictly less than one by construction. If $p\in\mathcal P_{n,A,k}$ satisfied $\|2^{-k}p-r\|_\infty<2^{-k}$, then $y=2^{-k}p\in W_t$ and
 
 $$
 \|y-x^{(t)}\|_\infty\le 2^{-k}+\rho_t\le2\rho_t .

@@ -1,28 +1,28 @@
-ℹ [2696/2993] Replayed Frequencies
+ℹ [2696/2841] Replayed Frequencies
 info: submission/Frequencies.lean:47:0: 'BoxCount.factorPair' depends on axioms: [propext, Quot.sound]
 info: submission/Frequencies.lean:48:0: 'BoxCount.zeroFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Frequencies.lean:49:0: 'BoxCount.divisorUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Frequencies.lean:50:0: 'BoxCount.sumEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Frequencies.lean:51:0: 'BoxCount.groupModes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Frequencies.lean:52:0: 'BoxCount.overlapLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2697/2993] Replayed Height
+ℹ [2697/2841] Replayed Height
 info: submission/Height.lean:50:0: 'BoxCount.rowIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Height.lean:51:0: 'BoxCount.compareRows' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Height.lean:52:0: 'BoxCount.denominatorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Height.lean:53:0: 'BoxCount.tailCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Height.lean:54:0: 'BoxCount.shortLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2698/2993] Replayed Schur
+ℹ [2698/2841] Replayed Schur
 info: submission/Schur.lean:56:0: 'BoxCount.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Schur.lean:57:0: 'BoxCount.weightedCauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Schur.lean:58:0: 'BoxCount.covarianceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2699/2993] Replayed Integral
+ℹ [2699/2841] Replayed Integral
 info: submission/Integral.lean:45:0: 'BoxCount.kernelIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2700/2993] Replayed Prefixes
+ℹ [2700/2841] Replayed Prefixes
 info: submission/Prefixes.lean:57:0: 'BoxCount.totalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Prefixes.lean:58:0: 'BoxCount.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Prefixes.lean:59:0: 'BoxCount.joinVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Prefixes.lean:60:0: 'BoxCount.maximalVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2701/2993] Replayed Compression
+ℹ [2701/2841] Replayed Compression
 info: submission/Compression.lean:61:0: 'BoxCount.markovCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Compression.lean:62:0: 'BoxCount.listBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Compression.lean:63:0: 'BoxCount.unrank' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,40 +30,40 @@ info: submission/Compression.lean:64:0: 'BoxCount.noBadCell' depends on axioms: 
 info: submission/Compression.lean:65:0: 'BoxCount.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Compression.lean:66:0: 'BoxCount.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Compression.lean:67:0: 'BoxCount.rankSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2702/2993] Replayed Assembly
+ℹ [2702/2841] Replayed Assembly
 info: submission/Assembly.lean:49:0: 'BoxCount.byParts' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Assembly.lean:50:0: 'BoxCount.boundedVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Assembly.lean:51:0: 'BoxCount.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Assembly.lean:52:0: 'BoxCount.criticalScaleCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2703/2993] Replayed Descriptions
+ℹ [2703/2841] Replayed Descriptions
 info: submission/Descriptions.lean:50:0: 'BoxCount.cardPrograms' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Descriptions.lean:51:0: 'BoxCount.budget_div' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Descriptions.lean:52:0: 'BoxCount.geometric_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2704/2993] Replayed Avoidance
+ℹ [2704/2841] Replayed Avoidance
 info: submission/Avoidance.lean:80:0: 'BoxCount.cubeMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Avoidance.lean:81:0: 'BoxCount.badMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Avoidance.lean:82:0: 'BoxCount.fullMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2705/2993] Replayed DyadicCodes
+ℹ [2705/2841] Replayed DyadicCodes
 info: submission/DyadicCodes.lean:59:0: 'BoxCount.cornerClose' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DyadicCodes.lean:60:0: 'BoxCount.omitCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2706/2993] Replayed RankMargin
+ℹ [2706/2841] Replayed RankMargin
 info: submission/RankMargin.lean:50:0: 'BoxCount.bitLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RankMargin.lean:51:0: 'BoxCount.rankCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2707/2993] Replayed Pointwise
+ℹ [2707/2841] Replayed Pointwise
 info: submission/Pointwise.lean:57:0: 'BoxCount.mesh_large' depends on axioms: [propext, Quot.sound]
 info: submission/Pointwise.lean:58:0: 'BoxCount.rank_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Pointwise.lean:59:0: 'BoxCount.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2717/2993] Replayed LocalDivisor
+ℹ [2717/2841] Replayed LocalDivisor
 info: submission/LocalDivisor.lean:49:0: 'BoxCount.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LocalDivisor.lean:50:0: 'BoxCount.localLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LocalDivisor.lean:51:0: 'BoxCount.localSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LocalDivisor.lean:52:0: 'BoxCount.divisorFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2718/2993] Replayed ModesCount
+ℹ [2718/2841] Replayed ModesCount
 info: submission/ModesCount.lean:76:0: 'BoxCount.divisorSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModesCount.lean:77:0: 'BoxCount.nonzeroModes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModesCount.lean:78:0: 'BoxCount.squareSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModesCount.lean:79:0: 'BoxCount.zeroModes' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3115/3475] Replayed PeriodicModes
+ℹ [3114/3324] Replayed PeriodicModes
 info: submission/PeriodicModes.lean:56:0: 'BoxCount.wave_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicModes.lean:57:0: 'BoxCount.norm_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicModes.lean:58:0: 'BoxCount.period_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -71,37 +71,37 @@ info: submission/PeriodicModes.lean:59:0: 'BoxCount.coefficient_formula' depends
 info: submission/PeriodicModes.lean:60:0: 'BoxCount.wave_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicModes.lean:61:0: 'BoxCount.poly_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicModes.lean:62:0: 'BoxCount.poly_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3116/3475] Replayed Energy
+ℹ [3115/3324] Replayed Energy
 info: submission/Energy.lean:72:0: 'BoxCount.range_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Energy.lean:73:0: 'BoxCount.outsideBands' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Energy.lean:74:0: 'BoxCount.polyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Energy.lean:75:0: 'BoxCount.coeffBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Energy.lean:76:0: 'BoxCount.boxParseval' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Energy.lean:77:0: 'BoxCount.countSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3117/3475] Replayed PolyEstimate
+ℹ [3116/3324] Replayed PolyEstimate
 info: submission/PolyEstimate.lean:69:0: 'BoxCount.multiplicitySaving' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolyEstimate.lean:70:0: 'BoxCount.polyEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolyEstimate.lean:71:0: 'BoxCount.wave_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolyEstimate.lean:72:0: 'BoxCount.trigTest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolyEstimate.lean:73:0: 'BoxCount.weight_size' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3134/3475] Replayed HarmonicCost
+ℹ [3133/3324] Replayed HarmonicCost
 info: submission/HarmonicCost.lean:53:0: 'BoxCount.rootWeight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HarmonicCost.lean:54:0: 'BoxCount.harmonicCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HarmonicCost.lean:55:0: 'BoxCount.weightedEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3135/3475] Replayed WaveControl
+ℹ [3134/3324] Replayed WaveControl
 info: submission/WaveControl.lean:52:0: 'BoxCount.norm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveControl.lean:53:0: 'BoxCount.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveControl.lean:54:0: 'BoxCount.phase_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveControl.lean:55:0: 'BoxCount.wave_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveControl.lean:56:0: 'BoxCount.trig_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3136/3475] Replayed ScaleBounds
+ℹ [3135/3324] Replayed ScaleBounds
 info: submission/ScaleBounds.lean:58:0: 'BoxCount.radiusBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScaleBounds.lean:59:0: 'BoxCount.sizeMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3137/3475] Replayed PolyBounds
+ℹ [3136/3324] Replayed PolyBounds
 info: submission/PolyBounds.lean:68:0: 'BoxCount.trigEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolyBounds.lean:69:0: 'BoxCount.trigSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolyBounds.lean:70:0: 'BoxCount.trigBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3138/3475] Replayed LatticeRows
+ℹ [3137/3324] Replayed LatticeRows
 info: submission/LatticeRows.lean:68:0: 'BoxCount.baseChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeRows.lean:69:0: 'BoxCount.maxChosen' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeRows.lean:70:0: 'BoxCount.baseHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -110,99 +110,99 @@ info: submission/LatticeRows.lean:72:0: 'BoxCount.rowLen_lower' depends on axiom
 info: submission/LatticeRows.lean:73:0: 'BoxCount.rowLen_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeRows.lean:74:0: 'BoxCount.rowLen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeRows.lean:75:0: 'BoxCount.shortRow' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3139/3475] Replayed Shortest
+ℹ [3138/3324] Replayed Shortest
 info: submission/Shortest.lean:76:0: 'BoxCount.negRow' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Shortest.lean:77:0: 'BoxCount.posRowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Shortest.lean:78:0: 'BoxCount.latticeUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Shortest.lean:79:0: 'BoxCount.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Shortest.lean:80:0: 'BoxCount.shortestRow' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Shortest.lean:81:0: 'BoxCount.unitBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3140/3475] Replayed RowVariation
+ℹ [3139/3324] Replayed RowVariation
 info: submission/RowVariation.lean:67:0: 'BoxCount.rowPerturb' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RowVariation.lean:68:0: 'BoxCount.invPerturb' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RowVariation.lean:69:0: 'BoxCount.maxVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RowVariation.lean:70:0: 'BoxCount.maxPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3141/3475] Replayed HeightWave
+ℹ [3140/3324] Replayed HeightWave
 info: submission/HeightWave.lean:50:0: 'BoxCount.powerLip' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightWave.lean:51:0: 'BoxCount.heightLip' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightWave.lean:52:0: 'BoxCount.maxContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightWave.lean:53:0: 'BoxCount.heightBasic' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3142/3475] Replayed StripMeasure
+ℹ [3141/3324] Replayed StripMeasure
 info: submission/StripMeasure.lean:60:0: 'BoxCount.strip_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/StripMeasure.lean:61:0: 'BoxCount.ends_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/StripMeasure.lean:62:0: 'BoxCount.strip_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3143/3475] Replayed Excursion
+ℹ [3142/3324] Replayed Excursion
 info: submission/Excursion.lean:52:0: 'BoxCount.excursionMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Excursion.lean:53:0: 'BoxCount.excursion_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Excursion.lean:54:0: 'BoxCount.excursion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3144/3475] Replayed CappedMoment
+ℹ [3143/3324] Replayed CappedMoment
 info: submission/CappedMoment.lean:68:0: 'BoxCount.cappedIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CappedMoment.lean:69:0: 'BoxCount.capBase' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CappedMoment.lean:70:0: 'BoxCount.capIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CappedMoment.lean:71:0: 'BoxCount.capTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3145/3475] Replayed HeightMoments
+ℹ [3144/3324] Replayed HeightMoments
 info: submission/HeightMoments.lean:64:0: 'BoxCount.integralCover' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightMoments.lean:65:0: 'BoxCount.ratioIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightMoments.lean:66:0: 'BoxCount.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightMoments.lean:67:0: 'BoxCount.largeMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightMoments.lean:68:0: 'BoxCount.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3146/3475] Replayed CoefficientDecay
+ℹ [3145/3324] Replayed CoefficientDecay
 info: submission/CoefficientDecay.lean:54:0: 'BoxCount.coeffShift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CoefficientDecay.lean:55:0: 'BoxCount.coeffDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3147/3475] Replayed RootTail
+ℹ [3146/3324] Replayed RootTail
 info: submission/RootTail.lean:61:0: 'BoxCount.rootDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RootTail.lean:62:0: 'BoxCount.term_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RootTail.lean:63:0: 'BoxCount.pointTail' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RootTail.lean:64:0: 'BoxCount.window_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RootTail.lean:65:0: 'BoxCount.sumTail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3148/3475] Replayed WeightedSeries
+ℹ [3147/3324] Replayed WeightedSeries
 info: submission/WeightedSeries.lean:65:0: 'BoxCount.completeSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WeightedSeries.lean:66:0: 'BoxCount.cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WeightedSeries.lean:67:0: 'BoxCount.weightedFull' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3149/3475] Replayed TestClass
+ℹ [3148/3324] Replayed TestClass
 info: submission/TestClass.lean:64:0: 'BoxCount.testProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TestClass.lean:65:0: 'BoxCount.profileReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3150/3475] Replayed PeriodicEstimates
+ℹ [3149/3324] Replayed PeriodicEstimates
 info: submission/PeriodicEstimates.lean:44:0: 'BoxCount.profileSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicEstimates.lean:45:0: 'BoxCount.periodicEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3277/3475] Replayed WaveShift
+ℹ [3276/3324] Replayed WaveShift
 info: submission/WaveShift.lean:56:0: 'BoxCount.phase_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveShift.lean:57:0: 'BoxCount.wave_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveShift.lean:58:0: 'BoxCount.shiftFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WaveShift.lean:59:0: 'BoxCount.diffFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3278/3475] Replayed ShiftEnergy
+ℹ [3277/3324] Replayed ShiftEnergy
 info: submission/ShiftEnergy.lean:47:0: 'BoxCount.diffEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ShiftEnergy.lean:48:0: 'BoxCount.spectrumEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3279/3475] Replayed FourierExpansion
+ℹ [3280/3475] Replayed FourierExpansion
 info: submission/FourierExpansion.lean:41:0: 'BoxCount.absoluteSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FourierExpansion.lean:42:0: 'BoxCount.fourierExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3280/3475] Replayed SampledTransform
+ℹ [3281/3475] Replayed SampledTransform
 info: submission/SampledTransform.lean:62:0: 'BoxCount.spectral_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampledTransform.lean:63:0: 'BoxCount.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampledTransform.lean:64:0: 'BoxCount.sampledCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampledTransform.lean:65:0: 'BoxCount.continuousMem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampledTransform.lean:66:0: 'BoxCount.sampleEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3281/3475] Replayed IntervalEnergy
+ℹ [3282/3475] Replayed IntervalEnergy
 info: submission/IntervalEnergy.lean:64:0: 'BoxCount.tileSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntervalEnergy.lean:65:0: 'BoxCount.spectralEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntervalEnergy.lean:66:0: 'BoxCount.dilateEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3282/3475] Replayed CenteredModes
+ℹ [3283/3475] Replayed CenteredModes
 info: submission/CenteredModes.lean:60:0: 'BoxCount.mode_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredModes.lean:61:0: 'BoxCount.zeroCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredModes.lean:62:0: 'BoxCount.centeredExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredModes.lean:63:0: 'BoxCount.interaction_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredModes.lean:64:0: 'BoxCount.interactionSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3283/3475] Replayed FiniteModes
+ℹ [3284/3475] Replayed FiniteModes
 info: submission/FiniteModes.lean:78:0: 'BoxCount.root_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FiniteModes.lean:79:0: 'BoxCount.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FiniteModes.lean:80:0: 'BoxCount.blockCS' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FiniteModes.lean:81:0: 'BoxCount.costIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FiniteModes.lean:82:0: 'BoxCount.blockContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FiniteModes.lean:83:0: 'BoxCount.blockIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3284/3475] Replayed OneRatio
+ℹ [3285/3475] Replayed OneRatio
 info: submission/OneRatio.lean:51:0: 'BoxCount.blockBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/OneRatio.lean:52:0: 'BoxCount.oneRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3285/3475] Replayed PeriodicWindow
+ℹ [3286/3475] Replayed PeriodicWindow
 info: submission/PeriodicWindow.lean:57:0: 'BoxCount.timeCS' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicWindow.lean:58:0: 'BoxCount.meanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PeriodicWindow.lean:59:0: 'BoxCount.periodEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -278,87 +278,87 @@ info: submission/TestCodes.lean:77:0: 'BoxCount.letterValid' depends on axioms: 
 info: submission/TestCodes.lean:78:0: 'BoxCount.codeValid' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TestCodes.lean:79:0: 'BoxCount.letterCard' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TestCodes.lean:80:0: 'BoxCount.codeCard' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3319/3475] Replayed FamilyTail
+ℹ [3303/3475] Replayed FamilyTail
 info: submission/FamilyTail.lean:43:0: 'BoxCount.familyTail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3320/3475] Replayed GridScales
+ℹ [3304/3475] Replayed GridScales
 info: submission/GridScales.lean:47:0: 'BoxCount.roundPower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridScales.lean:48:0: 'BoxCount.stepSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridScales.lean:49:0: 'BoxCount.depthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3321/3475] Replayed DyadicTail
+ℹ [3305/3475] Replayed DyadicTail
 info: submission/DyadicTail.lean:39:0: 'BoxCount.dyadicTail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3322/3475] Replayed CellSize
+ℹ [3306/3475] Replayed CellSize
 info: submission/CellSize.lean:52:0: 'BoxCount.cellMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CellSize.lean:53:0: 'BoxCount.cellSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CellSize.lean:54:0: 'BoxCount.gridDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CellSize.lean:55:0: 'BoxCount.gridPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3323/3475] Replayed BadCount
+ℹ [3307/3475] Replayed BadCount
 info: submission/BadCount.lean:35:0: 'BoxCount.countBad' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BadCount.lean:36:0: 'BoxCount.listCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3324/3475] Replayed Sensitivity
+ℹ [3308/3475] Replayed Sensitivity
 info: submission/Sensitivity.lean:53:0: 'BoxCount.productDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Sensitivity.lean:54:0: 'BoxCount.productVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3325/3475] Replayed ScoreVariation
+ℹ [3309/3475] Replayed ScoreVariation
 info: submission/ScoreVariation.lean:48:0: 'BoxCount.bothVariations' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreVariation.lean:49:0: 'BoxCount.uniformProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3326/3475] Replayed MeshError
+ℹ [3310/3475] Replayed MeshError
 info: submission/MeshError.lean:55:0: 'BoxCount.timeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MeshError.lean:56:0: 'BoxCount.meshError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MeshError.lean:57:0: 'BoxCount.levelLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3327/3475] Replayed ScoreMax
+ℹ [3311/3475] Replayed ScoreMax
 info: submission/ScoreMax.lean:59:0: 'BoxCount.scoreLe' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreMax.lean:60:0: 'BoxCount.scoreEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreMax.lean:61:0: 'BoxCount.scoreBad' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreMax.lean:62:0: 'BoxCount.stepTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreMax.lean:63:0: 'BoxCount.earlyTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3328/3475] Replayed GridStability
+ℹ [3312/3475] Replayed GridStability
 info: submission/GridStability.lean:59:0: 'BoxCount.gridStability' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridStability.lean:60:0: 'BoxCount.insideCell' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridStability.lean:61:0: 'BoxCount.cornerEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3329/3475] Replayed MarkRule
+ℹ [3313/3475] Replayed MarkRule
 info: submission/MarkRule.lean:56:0: 'BoxCount.gridInside' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MarkRule.lean:57:0: 'BoxCount.gridForPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MarkRule.lean:58:0: 'BoxCount.markedInside' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3330/3475] Replayed ScoreTransfer
+ℹ [3314/3475] Replayed ScoreTransfer
 info: submission/ScoreTransfer.lean:38:0: 'BoxCount.pointwiseScore' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreTransfer.lean:39:0: 'BoxCount.pointwiseTests' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3331/3475] Replayed EndpointCost
+ℹ [3315/3475] Replayed EndpointCost
 info: submission/EndpointCost.lean:54:0: 'BoxCount.fixedProductNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EndpointCost.lean:55:0: 'BoxCount.meanProductNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EndpointCost.lean:56:0: 'BoxCount.endpointCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EndpointCost.lean:57:0: 'BoxCount.endpointSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3332/3475] Replayed AllEndpoints
+ℹ [3316/3475] Replayed AllEndpoints
 info: submission/AllEndpoints.lean:53:0: 'BoxCount.nearestTime' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/AllEndpoints.lean:54:0: 'BoxCount.allEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3333/3475] Replayed IntegerThreshold
+ℹ [3317/3475] Replayed IntegerThreshold
 info: submission/IntegerThreshold.lean:41:0: 'BoxCount.fourthRootCeil' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntegerThreshold.lean:42:0: 'BoxCount.thresholdExact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3334/3475] Replayed Enumeration
+ℹ [3318/3475] Replayed Enumeration
 info: submission/Enumeration.lean:53:0: 'BoxCount.orderedSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Enumeration.lean:54:0: 'BoxCount.markMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Enumeration.lean:55:0: 'BoxCount.exactEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Enumeration.lean:56:0: 'BoxCount.enumeratedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3335/3475] Replayed LeftSums
+ℹ [3319/3475] Replayed LeftSums
 info: submission/LeftSums.lean:38:0: 'BoxCount.stepError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LeftSums.lean:39:0: 'BoxCount.leftError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3336/3475] Replayed ExactPairs
+ℹ [3320/3475] Replayed ExactPairs
 info: submission/ExactPairs.lean:75:0: 'BoxCount.timesEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ExactPairs.lean:76:0: 'BoxCount.scaleEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ExactPairs.lean:77:0: 'BoxCount.prodEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ExactPairs.lean:78:0: 'BoxCount.leftEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ExactPairs.lean:79:0: 'BoxCount.normQerror' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3337/3475] Replayed SampleBounds
+ℹ [3321/3475] Replayed SampleBounds
 info: submission/SampleBounds.lean:68:0: 'BoxCount.trackStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampleBounds.lean:69:0: 'BoxCount.meanError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampleBounds.lean:70:0: 'BoxCount.meanSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SampleBounds.lean:71:0: 'BoxCount.allFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3338/3475] Replayed TableProducts
+ℹ [3322/3475] Replayed TableProducts
 info: submission/TableProducts.lean:50:0: 'BoxCount.sampleError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TableProducts.lean:51:0: 'BoxCount.averageError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3339/3475] Replayed ScoreErrors
+ℹ [3323/3475] Replayed ScoreErrors
 info: submission/ScoreErrors.lean:56:0: 'BoxCount.approximateSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreErrors.lean:57:0: 'BoxCount.shortError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreErrors.lean:58:0: 'BoxCount.longError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3340/3475] Replayed RationalGrid
+ℹ [3324/3475] Replayed RationalGrid
 info: submission/RationalGrid.lean:59:0: 'BoxCount.ceilQ' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalGrid.lean:60:0: 'BoxCount.startQcast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalGrid.lean:61:0: 'BoxCount.depthEq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -366,107 +366,107 @@ info: submission/RationalGrid.lean:62:0: 'BoxCount.stepQcast' depends on axioms:
 info: submission/RationalGrid.lean:63:0: 'BoxCount.stepQpos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalGrid.lean:64:0: 'BoxCount.tickSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalGrid.lean:65:0: 'BoxCount.durationEq' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3341/3475] Replayed BinaryRoot
+ℹ [3327/3475] Replayed BinaryRoot
 info: submission/BinaryRoot.lean:38:0: 'BoxCount.digitsExact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BinaryRoot.lean:39:0: 'BoxCount.binaryExact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3342/3475] Replayed IntegerPowers
+ℹ [3328/3475] Replayed IntegerPowers
 info: submission/IntegerPowers.lean:72:0: 'BoxCount.rootFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntegerPowers.lean:73:0: 'BoxCount.denPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntegerPowers.lean:74:0: 'BoxCount.exponentId' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntegerPowers.lean:75:0: 'BoxCount.modesEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/IntegerPowers.lean:76:0: 'BoxCount.radiusEq' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3343/3475] Replayed ScoreProgram
+ℹ [3329/3475] Replayed ScoreProgram
 info: submission/ScoreProgram.lean:55:0: 'BoxCount.evaluationEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreProgram.lean:56:0: 'BoxCount.gridQreal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ScoreProgram.lean:57:0: 'BoxCount.gridQsize' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3344/3475] Replayed PrecisionBudget
+ℹ [3330/3475] Replayed PrecisionBudget
 info: submission/PrecisionBudget.lean:66:0: 'BoxCount.budgetEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PrecisionBudget.lean:67:0: 'BoxCount.budgetUse' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3345/3475] Replayed EntryAccuracy
+ℹ [3331/3475] Replayed EntryAccuracy
 info: submission/EntryAccuracy.lean:67:0: 'BoxCount.letterTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EntryAccuracy.lean:68:0: 'BoxCount.entryAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3346/3475] Replayed ProgramAccuracy
+ℹ [3332/3475] Replayed ProgramAccuracy
 info: submission/ProgramAccuracy.lean:32:0: 'BoxCount.supApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ProgramAccuracy.lean:33:0: 'BoxCount.programAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3347/3475] Replayed RationalLattice
+ℹ [3333/3475] Replayed RationalLattice
 info: submission/RationalLattice.lean:48:0: 'BoxCount.floorIntCast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalLattice.lean:49:0: 'BoxCount.roundCast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalLattice.lean:50:0: 'BoxCount.squaredCast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalLattice.lean:51:0: 'BoxCount.maxSquaredCast' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3348/3475] Replayed HeightRoutine
+ℹ [3334/3475] Replayed HeightRoutine
 info: submission/HeightRoutine.lean:44:0: 'BoxCount.heightPower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightRoutine.lean:45:0: 'BoxCount.heightAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightRoutine.lean:46:0: 'BoxCount.heightRoutine' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3349/3475] Replayed CircleConstant
+ℹ [3335/3475] Replayed CircleConstant
 info: submission/CircleConstant.lean:61:0: 'BoxCount.piSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CircleConstant.lean:62:0: 'BoxCount.arcDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CircleConstant.lean:63:0: 'BoxCount.piAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3350/3475] Replayed SmallRotation
+ℹ [3336/3475] Replayed SmallRotation
 info: submission/SmallRotation.lean:67:0: 'BoxCount.rotationSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SmallRotation.lean:68:0: 'BoxCount.rotationError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SmallRotation.lean:69:0: 'BoxCount.rotateAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3351/3475] Replayed RationalPhase
+ℹ [3337/3475] Replayed RationalPhase
 info: submission/RationalPhase.lean:54:0: 'BoxCount.expDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalPhase.lean:55:0: 'BoxCount.phaseFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalPhase.lean:56:0: 'BoxCount.phaseAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3352/3475] Replayed TrigRoutine
+ℹ [3338/3475] Replayed TrigRoutine
 info: submission/TrigRoutine.lean:54:0: 'BoxCount.phaseBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TrigRoutine.lean:55:0: 'BoxCount.angleCast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TrigRoutine.lean:56:0: 'BoxCount.trigAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3353/3475] Replayed Evaluator
+ℹ [3339/3475] Replayed Evaluator
 info: submission/Evaluator.lean:45:0: 'BoxCount.basePrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Evaluator.lean:46:0: 'BoxCount.letterAccurate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Evaluator.lean:47:0: 'BoxCount.scoresAccurate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Evaluator.lean:48:0: 'BoxCount.decodedEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3354/3475] Replayed ArithmeticRanks
+ℹ [3340/3475] Replayed ArithmeticRanks
 info: submission/ArithmeticRanks.lean:36:0: 'BoxCount.rankReader' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ArithmeticRanks.lean:37:0: 'BoxCount.ranksAlmostEverywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ArithmeticRanks.lean:38:0: 'BoxCount.rankEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3355/3475] Replayed FlowRows
+ℹ [3341/3475] Replayed FlowRows
 info: submission/FlowRows.lean:73:0: 'BoxCount.actualLength' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowRows.lean:74:0: 'BoxCount.actualShortest' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowRows.lean:75:0: 'BoxCount.maxPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowRows.lean:76:0: 'BoxCount.maxEven' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowRows.lean:77:0: 'BoxCount.rowCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3356/3475] Replayed FlowProduct
+ℹ [3342/3475] Replayed FlowProduct
 info: submission/FlowProduct.lean:70:0: 'BoxCount.alphaPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowProduct.lean:71:0: 'BoxCount.alphaContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowProduct.lean:72:0: 'BoxCount.alphaEven' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowProduct.lean:73:0: 'BoxCount.flowCostPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FlowProduct.lean:74:0: 'BoxCount.alphaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3357/3475] Replayed HeightProduct
+ℹ [3343/3475] Replayed HeightProduct
 info: submission/HeightProduct.lean:65:0: 'BoxCount.betaInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightProduct.lean:66:0: 'BoxCount.normalizedBasic' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightProduct.lean:67:0: 'BoxCount.normalizedCast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightProduct.lean:68:0: 'BoxCount.normalizedEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightProduct.lean:69:0: 'BoxCount.meanIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HeightProduct.lean:70:0: 'BoxCount.normalizedLong' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3358/3475] Replayed NormalizedEscape
+ℹ [3344/3475] Replayed NormalizedEscape
 info: submission/NormalizedEscape.lean:53:0: 'BoxCount.heightMeanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/NormalizedEscape.lean:54:0: 'BoxCount.normalizedEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3359/3475] Replayed EscapeScales
+ℹ [3345/3475] Replayed EscapeScales
 info: submission/EscapeScales.lean:54:0: 'BoxCount.upperRound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EscapeScales.lean:55:0: 'BoxCount.scaleRange' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EscapeScales.lean:56:0: 'BoxCount.scaleSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3360/3475] Replayed EscapeIntegral
+ℹ [3346/3475] Replayed EscapeIntegral
 info: submission/EscapeIntegral.lean:60:0: 'BoxCount.evenWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EscapeIntegral.lean:61:0: 'BoxCount.escapeCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3361/3475] Replayed EscapeTheorem
+ℹ [3347/3475] Replayed EscapeTheorem
 info: submission/EscapeTheorem.lean:63:0: 'BoxCount.escapeFromTests' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EscapeTheorem.lean:64:0: 'BoxCount.escapeByRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/EscapeTheorem.lean:65:0: 'BoxCount.escapeForRatios' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3362/3475] Replayed RationalCondition
+ℹ [3348/3475] Replayed RationalCondition
 info: submission/RationalCondition.lean:69:0: 'BoxCount.cornerDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalCondition.lean:70:0: 'BoxCount.arithmeticIff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalCondition.lean:71:0: 'BoxCount.arithmeticFull' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/RationalCondition.lean:72:0: 'BoxCount.rectangularEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3363/3475] Replayed CenteredTest
+ℹ [3349/3475] Replayed CenteredTest
 info: submission/CenteredTest.lean:48:0: 'BoxCount.testMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredTest.lean:49:0: 'BoxCount.earlyCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3364/3475] Replayed AllTestPrimitives
+ℹ [3350/3475] Replayed AllTestPrimitives
 info: submission/AllTestPrimitives.lean:34:0: 'BoxCount.allPrimitives' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/AllTestPrimitives.lean:35:0: 'BoxCount.arithmeticLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3365/3475] Replayed GridCharacters
+ℹ [3351/3475] Replayed GridCharacters
 info: submission/GridCharacters.lean:84:0: 'BoxCount.axisSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridCharacters.lean:85:0: 'BoxCount.phase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridCharacters.lean:86:0: 'BoxCount.phase_int' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -474,7 +474,7 @@ info: submission/GridCharacters.lean:87:0: 'BoxCount.phase_unit' depends on axio
 info: submission/GridCharacters.lean:88:0: 'BoxCount.axisSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridCharacters.lean:89:0: 'BoxCount.charCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridCharacters.lean:90:0: 'BoxCount.axisOrtho' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3366/3475] Replayed BoxTransform
+ℹ [3352/3475] Replayed BoxTransform
 info: submission/BoxTransform.lean:66:0: 'BoxCount.siteSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxTransform.lean:67:0: 'BoxCount.siteMem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxTransform.lean:68:0: 'BoxCount.pairNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -482,32 +482,32 @@ info: submission/BoxTransform.lean:69:0: 'BoxCount.kernelNorm' depends on axioms
 info: submission/BoxTransform.lean:70:0: 'BoxCount.kernelAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxTransform.lean:71:0: 'BoxCount.pairOrtho' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxTransform.lean:72:0: 'BoxCount.siteOrtho' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3367/3475] Replayed GridInversion
+ℹ [3353/3475] Replayed GridInversion
 info: submission/GridInversion.lean:49:0: 'BoxCount.sitesPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridInversion.lean:50:0: 'BoxCount.gridInversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridInversion.lean:51:0: 'BoxCount.boxCoeffBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridInversion.lean:52:0: 'BoxCount.expandArray' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3368/3475] Replayed SignedFactors
+ℹ [3354/3475] Replayed SignedFactors
 info: submission/SignedFactors.lean:72:0: 'BoxCount.factorCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignedFactors.lean:73:0: 'BoxCount.factorMean' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignedFactors.lean:74:0: 'BoxCount.factorEval' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignedFactors.lean:75:0: 'BoxCount.phaseSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignedFactors.lean:76:0: 'BoxCount.rayAsProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3369/3475] Replayed TensorTests
+ℹ [3355/3475] Replayed TensorTests
 info: submission/TensorTests.lean:59:0: 'BoxCount.diagProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TensorTests.lean:60:0: 'BoxCount.tensorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TensorTests.lean:61:0: 'BoxCount.tensorRay' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TensorTests.lean:62:0: 'BoxCount.tensorDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TensorTests.lean:63:0: 'BoxCount.testIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TensorTests.lean:64:0: 'BoxCount.testedCont' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3370/3475] Replayed LowFrequencies
+ℹ [3356/3475] Replayed LowFrequencies
 info: submission/LowFrequencies.lean:57:0: 'BoxCount.lowPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LowFrequencies.lean:58:0: 'BoxCount.lowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3371/3475] Replayed SchwartzDifferences
+ℹ [3358/3475] Replayed SchwartzDifferences
 info: submission/SchwartzDifferences.lean:55:0: 'BoxCount.deltaD' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SchwartzDifferences.lean:56:0: 'BoxCount.differenceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SchwartzDifferences.lean:57:0: 'BoxCount.schwartzDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3372/3475] Replayed LatticeSamples
+ℹ [3359/3475] Replayed LatticeSamples
 info: submission/LatticeSamples.lean:71:0: 'BoxCount.liftAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeSamples.lean:72:0: 'BoxCount.sampleNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeSamples.lean:73:0: 'BoxCount.insideSample' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -515,241 +515,241 @@ info: submission/LatticeSamples.lean:74:0: 'BoxCount.scaleSize' depends on axiom
 info: submission/LatticeSamples.lean:75:0: 'BoxCount.sampleDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeSamples.lean:76:0: 'BoxCount.sampleSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeSamples.lean:77:0: 'BoxCount.sampleTail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3373/3475] Replayed TruncatedGrid
+ℹ [3360/3475] Replayed TruncatedGrid
 info: submission/TruncatedGrid.lean:60:0: 'BoxCount.clipStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TruncatedGrid.lean:61:0: 'BoxCount.clipSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TruncatedGrid.lean:62:0: 'BoxCount.outsideDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3374/3475] Replayed DifferenceTransform
+ℹ [3361/3475] Replayed DifferenceTransform
 info: submission/DifferenceTransform.lean:60:0: 'BoxCount.shiftSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DifferenceTransform.lean:61:0: 'BoxCount.deltaSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DifferenceTransform.lean:62:0: 'BoxCount.expandedSize' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3375/3475] Replayed DifferenceEstimates
+ℹ [3362/3475] Replayed DifferenceEstimates
 info: submission/DifferenceEstimates.lean:63:0: 'BoxCount.deltaCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DifferenceEstimates.lean:64:0: 'BoxCount.deltaUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DifferenceEstimates.lean:65:0: 'BoxCount.smoothSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3376/3475] Replayed LargeCoordinate
+ℹ [3363/3475] Replayed LargeCoordinate
 info: submission/LargeCoordinate.lean:75:0: 'BoxCount.unitDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LargeCoordinate.lean:76:0: 'BoxCount.charDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LargeCoordinate.lean:77:0: 'BoxCount.axisMagnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LargeCoordinate.lean:78:0: 'BoxCount.largeAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LargeCoordinate.lean:79:0: 'BoxCount.largeDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3377/3475] Replayed HighDecay
+ℹ [3364/3475] Replayed HighDecay
 info: submission/HighDecay.lean:56:0: 'BoxCount.exponentRange' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HighDecay.lean:57:0: 'BoxCount.cancelFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HighDecay.lean:58:0: 'BoxCount.highDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/HighDecay.lean:59:0: 'BoxCount.wholeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3378/3475] Replayed ModeIntegrals
+ℹ [3365/3475] Replayed ModeIntegrals
 info: submission/ModeIntegrals.lean:70:0: 'BoxCount.centeredNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModeIntegrals.lean:71:0: 'BoxCount.testCrude' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModeIntegrals.lean:72:0: 'BoxCount.crudeTime' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModeIntegrals.lean:73:0: 'BoxCount.crudeMode' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModeIntegrals.lean:74:0: 'BoxCount.finiteExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ModeIntegrals.lean:75:0: 'BoxCount.finiteIntegrated' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3379/3475] Replayed FrequencySplit
+ℹ [3366/3475] Replayed FrequencySplit
 info: submission/FrequencySplit.lean:82:0: 'BoxCount.lowSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FrequencySplit.lean:83:0: 'BoxCount.highSum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3380/3475] Replayed GridMajorant
+ℹ [3367/3475] Replayed GridMajorant
 info: submission/GridMajorant.lean:58:0: 'BoxCount.pairPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridMajorant.lean:59:0: 'BoxCount.gridPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridMajorant.lean:60:0: 'BoxCount.dampSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridMajorant.lean:61:0: 'BoxCount.gridSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GridMajorant.lean:62:0: 'BoxCount.gridLower' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3381/3475] Replayed SchwartzTail
+ℹ [3368/3475] Replayed SchwartzTail
 info: submission/SchwartzTail.lean:73:0: 'BoxCount.outsideWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SchwartzTail.lean:74:0: 'BoxCount.outsideMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SchwartzTail.lean:75:0: 'BoxCount.sampleSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3382/3475] Replayed InfiniteRays
+ℹ [3369/3475] Replayed InfiniteRays
 info: submission/InfiniteRays.lean:68:0: 'BoxCount.rayCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/InfiniteRays.lean:69:0: 'BoxCount.thetaCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/InfiniteRays.lean:70:0: 'BoxCount.diagNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/InfiniteRays.lean:71:0: 'BoxCount.seriesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/InfiniteRays.lean:72:0: 'BoxCount.centeredEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/InfiniteRays.lean:73:0: 'BoxCount.cutSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3383/3475] Replayed SeriesError
+ℹ [3370/3475] Replayed SeriesError
 info: submission/SeriesError.lean:51:0: 'BoxCount.scaleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SeriesError.lean:52:0: 'BoxCount.scaleFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SeriesError.lean:53:0: 'BoxCount.seriesError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3384/3475] Replayed SchwartzPrimitive
+ℹ [3371/3475] Replayed SchwartzPrimitive
 info: submission/SchwartzPrimitive.lean:67:0: 'BoxCount.finitePrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SchwartzPrimitive.lean:68:0: 'BoxCount.schwartzPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3385/3475] Replayed PartialIntegration
+ℹ [3373/3475] Replayed PartialIntegration
 info: submission/PartialIntegration.lean:59:0: 'BoxCount.variationScale' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PartialIntegration.lean:60:0: 'BoxCount.primitiveWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3386/3475] Replayed FourierProfile
+ℹ [3374/3475] Replayed FourierProfile
 info: submission/FourierProfile.lean:39:0: 'BoxCount.profileInversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FourierProfile.lean:40:0: 'BoxCount.profileStretch' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FourierProfile.lean:41:0: 'BoxCount.profileMean' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FourierProfile.lean:42:0: 'BoxCount.profileIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3387/3475] Replayed FourierCount
+ℹ [3375/3475] Replayed FourierCount
 info: submission/FourierCount.lean:58:0: 'BoxCount.countSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FourierCount.lean:59:0: 'BoxCount.productIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FourierCount.lean:60:0: 'BoxCount.countIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3388/3475] Replayed CrudeLattice
+ℹ [3376/3475] Replayed CrudeLattice
 info: submission/CrudeLattice.lean:61:0: 'BoxCount.arrayBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CrudeLattice.lean:62:0: 'BoxCount.thetaBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3389/3475] Replayed CenteredCount
+ℹ [3377/3475] Replayed CenteredCount
 info: submission/CenteredCount.lean:59:0: 'BoxCount.integrandCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredCount.lean:60:0: 'BoxCount.integrandInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredCount.lean:61:0: 'BoxCount.countCentered' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CenteredCount.lean:62:0: 'BoxCount.outerWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3390/3475] Replayed OuterTail
+ℹ [3378/3475] Replayed OuterTail
 info: submission/OuterTail.lean:67:0: 'BoxCount.tailPower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/OuterTail.lean:68:0: 'BoxCount.outerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3391/3475] Replayed DiagonalBox
+ℹ [3379/3475] Replayed DiagonalBox
 info: submission/DiagonalBox.lean:50:0: 'BoxCount.axisSumNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DiagonalBox.lean:51:0: 'BoxCount.diagSumNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DiagonalBox.lean:52:0: 'BoxCount.diagBox' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3392/3475] Replayed DiagonalOverlap
+ℹ [3380/3475] Replayed DiagonalOverlap
 info: submission/DiagonalOverlap.lean:62:0: 'BoxCount.powerUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DiagonalOverlap.lean:63:0: 'BoxCount.diagCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DiagonalOverlap.lean:64:0: 'BoxCount.overlapCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3393/3475] Replayed OuterAssembly
+ℹ [3381/3475] Replayed OuterAssembly
 info: submission/OuterAssembly.lean:58:0: 'BoxCount.splitLine' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/OuterAssembly.lean:59:0: 'BoxCount.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/OuterAssembly.lean:60:0: 'BoxCount.outerError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3394/3475] Replayed CountReduction
+ℹ [3382/3475] Replayed CountReduction
 info: submission/CountReduction.lean:54:0: 'BoxCount.centerSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CountReduction.lean:55:0: 'BoxCount.countReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3395/3475] Replayed UnitTiling
+ℹ [3383/3475] Replayed UnitTiling
 info: submission/UnitTiling.lean:52:0: 'BoxCount.tileMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/UnitTiling.lean:53:0: 'BoxCount.tileIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/UnitTiling.lean:54:0: 'BoxCount.tilingIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3396/3475] Replayed TilingDifference
+ℹ [3384/3475] Replayed TilingDifference
 info: submission/TilingDifference.lean:83:0: 'BoxCount.errorIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TilingDifference.lean:84:0: 'BoxCount.discreteError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3397/3475] Replayed QuadraticTwist
+ℹ [3385/3475] Replayed QuadraticTwist
 info: submission/QuadraticTwist.lean:45:0: 'BoxCount.twistNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/QuadraticTwist.lean:46:0: 'BoxCount.twistD' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3398/3475] Replayed MixedCalculus
+ℹ [3386/3475] Replayed MixedCalculus
 info: submission/MixedCalculus.lean:71:0: 'BoxCount.mixedShift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MixedCalculus.lean:72:0: 'BoxCount.mixedD' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MixedCalculus.lean:73:0: 'BoxCount.mixedAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MixedCalculus.lean:74:0: 'BoxCount.mixedSmul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MixedCalculus.lean:75:0: 'BoxCount.gradientStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3399/3475] Replayed TwistEstimate
+ℹ [3387/3475] Replayed TwistEstimate
 info: submission/TwistEstimate.lean:63:0: 'BoxCount.weightDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TwistEstimate.lean:64:0: 'BoxCount.twistEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3400/3475] Replayed LatticeEnvelope
+ℹ [3388/3475] Replayed LatticeEnvelope
 info: submission/LatticeEnvelope.lean:64:0: 'BoxCount.envelopeInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeEnvelope.lean:65:0: 'BoxCount.envelopeCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/LatticeEnvelope.lean:66:0: 'BoxCount.gridEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3401/3475] Replayed TwistGrid
+ℹ [3389/3475] Replayed TwistGrid
 info: submission/TwistGrid.lean:56:0: 'BoxCount.mixedZoom' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TwistGrid.lean:57:0: 'BoxCount.zoomInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TwistGrid.lean:58:0: 'BoxCount.zoomSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TwistGrid.lean:59:0: 'BoxCount.discreteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3402/3475] Replayed Quadrature
+ℹ [3390/3475] Replayed Quadrature
 info: submission/Quadrature.lean:46:0: 'BoxCount.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3403/3475] Replayed CoordinateTilings
+ℹ [3391/3475] Replayed CoordinateTilings
 info: submission/CoordinateTilings.lean:55:0: 'BoxCount.spaceDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3404/3475] Replayed BoxQuadratic
+ℹ [3392/3475] Replayed BoxQuadratic
 info: submission/BoxQuadratic.lean:53:0: 'BoxCount.squareD' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxQuadratic.lean:54:0: 'BoxCount.boxQIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxQuadratic.lean:55:0: 'BoxCount.discreteTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3405/3475] Replayed CentralRate
+ℹ [3393/3475] Replayed CentralRate
 info: submission/CentralRate.lean:39:0: 'BoxCount.centralRate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CentralRate.lean:40:0: 'BoxCount.rateSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3406/3475] Replayed CentralTheta
+ℹ [3394/3475] Replayed CentralTheta
 info: submission/CentralTheta.lean:42:0: 'BoxCount.centralTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3407/3475] Replayed SignPartition
+ℹ [3395/3475] Replayed SignPartition
 info: submission/SignPartition.lean:74:0: 'BoxCount.injectSite' depends on axioms: [Quot.sound]
 info: submission/SignPartition.lean:75:0: 'BoxCount.realizeTag' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignPartition.lean:76:0: 'BoxCount.signDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignPartition.lean:77:0: 'BoxCount.signPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3408/3475] Replayed SignSlice
+ℹ [3396/3475] Replayed SignSlice
 info: submission/SignSlice.lean:71:0: 'BoxCount.injectZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignSlice.lean:72:0: 'BoxCount.sliceSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignSlice.lean:73:0: 'BoxCount.tagError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SignSlice.lean:74:0: 'BoxCount.totalTagError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3409/3475] Replayed SliceBound
+ℹ [3397/3475] Replayed SliceBound
 info: submission/SliceBound.lean:58:0: 'BoxCount.sliceNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SliceBound.lean:59:0: 'BoxCount.overlapSlices' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SliceBound.lean:60:0: 'BoxCount.tagBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3410/3475] Replayed GraphWeight
+ℹ [3398/3475] Replayed GraphWeight
 info: submission/GraphWeight.lean:68:0: 'BoxCount.graphApply' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GraphWeight.lean:69:0: 'BoxCount.graphDominates' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GraphWeight.lean:70:0: 'BoxCount.graphSite' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/GraphWeight.lean:71:0: 'BoxCount.graphQuadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3411/3475] Replayed SignAsymptotic
+ℹ [3399/3475] Replayed SignAsymptotic
 info: submission/SignAsymptotic.lean:27:0: 'BoxCount.signAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3412/3475] Replayed OscillatoryCenter
+ℹ [3400/3475] Replayed OscillatoryCenter
 info: submission/OscillatoryCenter.lean:68:0: 'BoxCount.oscillatoryCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/OscillatoryCenter.lean:69:0: 'BoxCount.volumeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/OscillatoryCenter.lean:70:0: 'BoxCount.centerEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3413/3475] Replayed MainTerms
+ℹ [3401/3475] Replayed MainTerms
 info: submission/MainTerms.lean:63:0: 'BoxCount.signCostScale' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MainTerms.lean:64:0: 'BoxCount.signContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/MainTerms.lean:65:0: 'BoxCount.bulkContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3414/3475] Replayed TruncatedExpansion
+ℹ [3402/3475] Replayed TruncatedExpansion
 info: submission/TruncatedExpansion.lean:56:0: 'BoxCount.truncatedExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TruncatedExpansion.lean:57:0: 'BoxCount.physicalIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3415/3475] Replayed PhysicalCount
+ℹ [3403/3475] Replayed PhysicalCount
 info: submission/PhysicalCount.lean:47:0: 'BoxCount.windowFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PhysicalCount.lean:48:0: 'BoxCount.physicalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3416/3475] Replayed ProductDifference
+ℹ [3404/3475] Replayed ProductDifference
 info: submission/ProductDifference.lean:76:0: 'BoxCount.weightedDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ProductDifference.lean:77:0: 'BoxCount.splitProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ProductDifference.lean:78:0: 'BoxCount.deltaAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ProductDifference.lean:79:0: 'BoxCount.deltaShift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ProductDifference.lean:80:0: 'BoxCount.productDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3417/3475] Replayed ShiftIntegral
+ℹ [3405/3475] Replayed ShiftIntegral
 info: submission/ShiftIntegral.lean:61:0: 'BoxCount.deltaCrossCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ShiftIntegral.lean:62:0: 'BoxCount.deltaCrossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ShiftIntegral.lean:63:0: 'BoxCount.flipIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3418/3475] Replayed Correlation
+ℹ [3406/3475] Replayed Correlation
 info: submission/Correlation.lean:56:0: 'BoxCount.correlationIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Correlation.lean:57:0: 'BoxCount.beatContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/Correlation.lean:58:0: 'BoxCount.beatIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3419/3475] Replayed CorrelationBound
+ℹ [3407/3475] Replayed CorrelationBound
 info: submission/CorrelationBound.lean:37:0: 'BoxCount.correlationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CorrelationBound.lean:38:0: 'BoxCount.correlationTrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3420/3475] Replayed PolarShift
+ℹ [3408/3475] Replayed PolarShift
 info: submission/PolarShift.lean:42:0: 'BoxCount.reflectNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolarShift.lean:43:0: 'BoxCount.polarDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolarShift.lean:44:0: 'BoxCount.phaseHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolarShift.lean:45:0: 'BoxCount.polarFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3421/3475] Replayed PolarBound
+ℹ [3409/3475] Replayed PolarBound
 info: submission/PolarBound.lean:40:0: 'BoxCount.radiusLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PolarBound.lean:41:0: 'BoxCount.polarBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3422/3475] Replayed CorrelationEnvelope
+ℹ [3410/3475] Replayed CorrelationEnvelope
 info: submission/CorrelationEnvelope.lean:36:0: 'BoxCount.correlationEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3423/3475] Replayed OscillatoryDecay
+ℹ [3411/3475] Replayed OscillatoryDecay
 info: submission/OscillatoryDecay.lean:31:0: 'BoxCount.oscillatoryDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3424/3475] Replayed MomentDecay
+ℹ [3412/3475] Replayed MomentDecay
 info: submission/MomentDecay.lean:33:0: 'BoxCount.secondPowerInt' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3425/3475] Replayed OscillatoryMoments
+ℹ [3413/3475] Replayed OscillatoryMoments
 info: submission/OscillatoryMoments.lean:31:0: 'BoxCount.oscillatoryMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3426/3475] Replayed CutError
+ℹ [3414/3475] Replayed CutError
 info: submission/CutError.lean:43:0: 'BoxCount.profileSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CutError.lean:44:0: 'BoxCount.cutError' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/CutError.lean:45:0: 'BoxCount.transformZero' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3427/3475] Replayed CompleteVolume
+ℹ [3415/3475] Replayed CompleteVolume
 info: submission/CompleteVolume.lean:48:0: 'BoxCount.completeVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3428/3475] Replayed PhysicalMass
+ℹ [3416/3475] Replayed PhysicalMass
 info: submission/PhysicalMass.lean:33:0: 'BoxCount.realFormScale' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PhysicalMass.lean:34:0: 'BoxCount.physicalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3429/3475] Replayed InfiniteExpansion
+ℹ [3417/3475] Replayed InfiniteExpansion
 info: submission/InfiniteExpansion.lean:52:0: 'BoxCount.truncatedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/InfiniteExpansion.lean:53:0: 'BoxCount.infiniteExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3430/3475] Replayed MeanSpacing
+ℹ [3418/3475] Replayed MeanSpacing
 info: submission/MeanSpacing.lean:34:0: 'BoxCount.meanSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3431/3475] Replayed ApproximateUnit
+ℹ [3419/3475] Replayed ApproximateUnit
 info: submission/ApproximateUnit.lean:42:0: 'BoxCount.unitProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ApproximateUnit.lean:43:0: 'BoxCount.stretchPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ApproximateUnit.lean:44:0: 'BoxCount.stretchInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ApproximateUnit.lean:45:0: 'BoxCount.flatLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3432/3475] Replayed TubeLimit
+ℹ [3420/3475] Replayed TubeLimit
 info: submission/TubeLimit.lean:63:0: 'BoxCount.formCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TubeLimit.lean:64:0: 'BoxCount.weightInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TubeLimit.lean:65:0: 'BoxCount.tubeInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TubeLimit.lean:66:0: 'BoxCount.tubeIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/TubeLimit.lean:67:0: 'BoxCount.tubeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3433/3475] Replayed FiberChange
+ℹ [3421/3475] Replayed FiberChange
 info: submission/FiberChange.lean:38:0: 'BoxCount.fiberIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/FiberChange.lean:39:0: 'BoxCount.fiberBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3434/3475] Replayed FiberLimit
+ℹ [3422/3475] Replayed FiberLimit
 info: submission/FiberLimit.lean:29:0: 'BoxCount.fiberLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3435/3475] Replayed PairRotation
+ℹ [3423/3475] Replayed PairRotation
 info: submission/PairRotation.lean:57:0: 'BoxCount.diagSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PairRotation.lean:58:0: 'BoxCount.diagPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PairRotation.lean:59:0: 'BoxCount.rotateInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -757,48 +757,48 @@ info: submission/PairRotation.lean:60:0: 'BoxCount.rotateNorm' depends on axioms
 info: submission/PairRotation.lean:61:0: 'BoxCount.rotateForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PairRotation.lean:62:0: 'BoxCount.shearPreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PairRotation.lean:63:0: 'BoxCount.rotatePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3436/3475] Replayed VolumeShuffle
+ℹ [3424/3475] Replayed VolumeShuffle
 info: submission/VolumeShuffle.lean:43:0: 'BoxCount.swapVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/VolumeShuffle.lean:44:0: 'BoxCount.reassociateVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/VolumeShuffle.lean:45:0: 'BoxCount.groupVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/VolumeShuffle.lean:46:0: 'BoxCount.pairVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/VolumeShuffle.lean:47:0: 'BoxCount.putVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/VolumeShuffle.lean:48:0: 'BoxCount.unpackVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3437/3475] Replayed DoubleChart
+ℹ [3425/3475] Replayed DoubleChart
 info: submission/DoubleChart.lean:46:0: 'BoxCount.togetherVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DoubleChart.lean:47:0: 'BoxCount.placeVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DoubleChart.lean:48:0: 'BoxCount.togetherCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DoubleChart.lean:49:0: 'BoxCount.placeCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/DoubleChart.lean:50:0: 'BoxCount.placeContLast' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3438/3475] Replayed ChartSector
+ℹ [3426/3475] Replayed ChartSector
 info: submission/ChartSector.lean:39:0: 'BoxCount.halfMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ChartSector.lean:40:0: 'BoxCount.wedgeMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ChartSector.lean:41:0: 'BoxCount.wedgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ChartSector.lean:42:0: 'BoxCount.halfSum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3439/3475] Replayed HalfIntegral
+ℹ [3427/3475] Replayed HalfIntegral
 info: submission/HalfIntegral.lean:33:0: 'BoxCount.halfIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3440/3475] Replayed ConeRoot
+ℹ [3428/3475] Replayed ConeRoot
 info: submission/ConeRoot.lean:45:0: 'BoxCount.pivotPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ConeRoot.lean:46:0: 'BoxCount.slopeNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ConeRoot.lean:47:0: 'BoxCount.lineFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ConeRoot.lean:48:0: 'BoxCount.rootFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ConeRoot.lean:49:0: 'BoxCount.sheetCone' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3441/3475] Replayed ChartDecay
+ℹ [3429/3475] Replayed ChartDecay
 info: submission/ChartDecay.lean:63:0: 'BoxCount.pairSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ChartDecay.lean:64:0: 'BoxCount.togetherSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ChartDecay.lean:65:0: 'BoxCount.coreSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ChartDecay.lean:66:0: 'BoxCount.chartDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3442/3475] Replayed WedgeIntegral
+ℹ [3430/3475] Replayed WedgeIntegral
 info: submission/WedgeIntegral.lean:62:0: 'BoxCount.coreAE' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WedgeIntegral.lean:63:0: 'BoxCount.chartAE' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WedgeIntegral.lean:64:0: 'BoxCount.stripeFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WedgeIntegral.lean:65:0: 'BoxCount.stripeInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WedgeIntegral.lean:66:0: 'BoxCount.stripeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/WedgeIntegral.lean:67:0: 'BoxCount.stripeNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3443/3475] Replayed SheetLimit
+ℹ [3431/3475] Replayed SheetLimit
 info: submission/SheetLimit.lean:51:0: 'BoxCount.sliceFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/SheetLimit.lean:52:0: 'BoxCount.sheetLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3444/3475] Replayed ConeIntegral
+ℹ [3432/3475] Replayed ConeIntegral
 info: submission/ConeIntegral.lean:47:0: 'BoxCount.quotientMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ConeIntegral.lean:48:0: 'BoxCount.quotientInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/ConeIntegral.lean:49:0: 'BoxCount.coneIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -877,16 +877,16 @@ info: submission/CriticalConstant.lean:52:0: 'BoxCount.signsInt' depends on axio
 ℹ [3463/3475] Replayed PC2091
 info: submission/PC2091.lean:44:0: 'BoxCount.pc2091' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/PC2091.lean:45:0: 'BoxCount.pc2091AlmostEverywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3464/3475] Built BoxFamily.Budget (2.5s)
+ℹ [3464/3475] Replayed BoxFamily.Budget
 info: submission/BoxFamily/Budget.lean:99:0: 'PCBoxes.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Budget.lean:100:0: 'PCBoxes.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Budget.lean:101:0: 'PCBoxes.win' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Budget.lean:102:0: 'PCBoxes.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Budget.lean:103:0: 'PCBoxes.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3465/3475] Built BoxFamily.Normals (2.1s)
+ℹ [3465/3475] Replayed BoxFamily.Normals
 info: submission/BoxFamily/Normals.lean:114:0: 'PCBoxes.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Normals.lean:115:0: 'PCBoxes.onPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3466/3475] Built BoxFamily.Sides (2.4s)
+ℹ [3466/3475] Replayed BoxFamily.Sides
 info: submission/BoxFamily/Sides.lean:166:0: 'PCBoxes.radix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Sides.lean:167:0: 'PCBoxes.radix_big' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Sides.lean:168:0: 'PCBoxes.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -899,11 +899,11 @@ info: submission/BoxFamily/Sides.lean:174:0: 'PCBoxes.size_eq' depends on axioms
 info: submission/BoxFamily/Sides.lean:175:0: 'PCBoxes.hasSide' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Sides.lean:176:0: 'PCBoxes.facesExist' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Sides.lean:177:0: 'PCBoxes.faceFree' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3467/3475] Built BoxFamily.BaseGeometry (1.0s)
+ℹ [3467/3475] Replayed BoxFamily.BaseGeometry
 info: submission/BoxFamily/BaseGeometry.lean:40:0: 'PCBoxes.closeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/BaseGeometry.lean:41:0: 'PCBoxes.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/BaseGeometry.lean:42:0: 'PCBoxes.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3468/3475] Built BoxFamily.Shadows (1.7s)
+ℹ [3468/3475] Replayed BoxFamily.Shadows
 info: submission/BoxFamily/Shadows.lean:94:0: 'PCBoxes.shadow_up' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Shadows.lean:95:0: 'PCBoxes.shadow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Shadows.lean:96:0: 'PCBoxes.active_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -912,19 +912,19 @@ info: submission/BoxFamily/Shadows.lean:98:0: 'PCBoxes.packed' depends on axioms
 info: submission/BoxFamily/Shadows.lean:99:0: 'PCBoxes.children_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Shadows.lean:100:0: 'PCBoxes.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Shadows.lean:101:0: 'PCBoxes.mass_children' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3469/3475] Built BoxFamily.NextStep (1.7s)
+ℹ [3469/3475] Replayed BoxFamily.NextStep
 info: submission/BoxFamily/NextStep.lean:100:0: 'PCBoxes.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/NextStep.lean:101:0: 'PCBoxes.digit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/NextStep.lean:102:0: 'PCBoxes.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/NextStep.lean:103:0: 'PCBoxes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/NextStep.lean:104:0: 'PCBoxes.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3470/3475] Built BoxFamily.Limits (2.1s)
+ℹ [3470/3475] Replayed BoxFamily.Limits
 info: submission/BoxFamily/Limits.lean:120:0: 'PCBoxes.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Limits.lean:121:0: 'PCBoxes.encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Limits.lean:122:0: 'PCBoxes.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Limits.lean:123:0: 'PCBoxes.badly' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Limits.lean:124:0: 'PCBoxes.good_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3471/3475] Built BoxFamily.Explicit (1.8s)
+ℹ [3471/3475] Replayed BoxFamily.Explicit
 info: submission/BoxFamily/Explicit.lean:119:0: 'PCBoxes.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Explicit.lean:120:0: 'PCBoxes.available' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Explicit.lean:121:0: 'PCBoxes.validDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -932,41 +932,48 @@ info: submission/BoxFamily/Explicit.lean:122:0: 'PCBoxes.extremes' depends on ax
 info: submission/BoxFamily/Explicit.lean:123:0: 'PCBoxes.different' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Explicit.lean:124:0: 'PCBoxes.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Explicit.lean:125:0: 'PCBoxes.explicitResult' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3472/3475] Built BoxFamily.Addresses (1.7s)
+ℹ [3472/3475] Replayed BoxFamily.Addresses
 info: submission/BoxFamily/Addresses.lean:117:0: 'PCBoxes.radix_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Addresses.lean:118:0: 'PCBoxes.evenBase' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Addresses.lean:119:0: 'PCBoxes.integerCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Addresses.lean:120:0: 'PCBoxes.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Addresses.lean:121:0: 'PCBoxes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Addresses.lean:122:0: 'PCBoxes.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3473/3475] Built BoxFamily.Together (1.6s)
+ℹ [3473/3475] Replayed BoxFamily.Together
 info: submission/BoxFamily/Together.lean:65:0: 'PCBoxes.chosenGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: submission/BoxFamily/Together.lean:66:0: 'PCBoxes.size_geometric' depends on axioms: [propext]
 info: submission/BoxFamily/Together.lean:67:0: 'PCBoxes.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [3474/3475] Built BoxFamily.Criterion (1.6s)
-info: submission/BoxFamily/Criterion.lean:106:0: PCBoxes.answer {n : ℕ} {r : Ratios (n + 1)} (hn : 2 ≤ n) (t : rationalTest r) :
+ℹ [3474/3475] Built BoxFamily.Criterion (4.3s)
+info: submission/BoxFamily/Criterion.lean:168:0: PCBoxes.directTest {n : ℕ} {r : Ratios (n + 1)} (hn : 2 ≤ n) (pos : ∀ (i : Fin (n + 1)), 0 < r i) (h : levelTest r)
+  (b : ℝ) (hb : 0 < b) : boxResult (fun i => r i * b) b
+info: submission/BoxFamily/Criterion.lean:169:0: def PCBoxes.levelTest : {n : ℕ} → Ratios (n + 1) → Prop :=
+fun {n} r => ∀ (t : ℕ), ∃ a, ∀ (i : Fin (n + 1)), |r i - orbit n (padZero a) t i| ≤ rad (n + 1) t
+info: submission/BoxFamily/Criterion.lean:170:0: PCBoxes.answer {n : ℕ} {r : Ratios (n + 1)} (hn : 2 ≤ n) (t : rationalTest r) :
   (∀ (i : Fin (n + 1)), 0 < r i) ∧
     (∀ (i : Fin (n + 1)) (q : ℕ), 0 < q → ∀ (p : ℤ), 1 / (16 * radix (n + 1) * ↑q ^ 2) ≤ |r i - ↑p / ↑q|) ∧
       simultaneous r ∧ arithmeticCondition r ∧ ∀ (b : ℝ), 0 < b → boxResult (fun i => r i * b) b
-info: submission/BoxFamily/Criterion.lean:107:0: PCBoxes.family {n : ℕ} (hn : 2 ≤ n) :
+info: submission/BoxFamily/Criterion.lean:171:0: PCBoxes.family {n : ℕ} (hn : 2 ≤ n) :
   Function.Injective (exampleRatios n) ∧
     ∀ (bits : ℕ → Bool),
       have r := exampleRatios n bits;
       rationalTest r ∧ simultaneous r ∧ arithmeticCondition r ∧ ∀ (b : ℝ), 0 < b → boxResult (fun i => r i * b) b
-info: submission/BoxFamily/Criterion.lean:108:0: def PCBoxes.simultaneous : {D : ℕ} → Ratios D → Prop :=
+info: submission/BoxFamily/Criterion.lean:172:0: def PCBoxes.simultaneous : {D : ℕ} → Ratios D → Prop :=
 fun {D} r =>
   ∀ (q : ℕ),
     0 < q → ∀ (a : Fin D → ℤ), ∃ i, 1 ≤ (32 * radix D * |r i - ↑(a i) / ↑q|) ^ D * (2 * (↑D + 1) * ↑q) ^ (D + 1)
-info: submission/BoxFamily/Criterion.lean:109:0: PCBoxes.oneExample {n : ℕ} (hn : 2 ≤ n) :
+info: submission/BoxFamily/Criterion.lean:173:0: PCBoxes.oneExample {n : ℕ} (hn : 2 ≤ n) :
   rationalTest (canonical n) ∧
     simultaneous (canonical n) ∧
       arithmeticCondition (canonical n) ∧ ∀ (b : ℝ), 0 < b → boxResult (fun i => canonical n i * b) b
-info: submission/BoxFamily/Criterion.lean:110:0: 'PCBoxes.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:111:0: 'PCBoxes.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:112:0: 'PCBoxes.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:113:0: 'PCBoxes.oneExample' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:114:0: 'PCBoxes.family' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:115:0: 'PCBoxes.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:116:0: 'PCBoxes.clearFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: submission/BoxFamily/Criterion.lean:117:0: 'PCBoxes.freeFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:174:0: 'PCBoxes.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:175:0: 'PCBoxes.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:176:0: 'PCBoxes.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:177:0: 'PCBoxes.oneExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:178:0: 'PCBoxes.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:179:0: 'PCBoxes.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:180:0: 'PCBoxes.clearFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:181:0: 'PCBoxes.freeFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:182:0: 'PCBoxes.allLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:183:0: 'PCBoxes.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: submission/BoxFamily/Criterion.lean:184:0: 'PCBoxes.directTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (3475 jobs).

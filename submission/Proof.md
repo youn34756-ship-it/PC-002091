@@ -67,7 +67,7 @@ Sections 2–4 prove uniform bounds outside this set. Section 5 gives the height
 
 ## 2. The periodic tests
 
-Write $e(s)=\exp(2\pi i s)$. Work at dyadic $N=2^\ell$, covering every real $N\le M\le 2N$. Set
+Write $e(s)=\exp(2\pi i s)$. Work at dyadic $N=2^\ell$, covering every real $N\le M\le 2N$. The asymptotic estimates in Sections 2–4 are for sufficiently large $N$. The list algorithm in Appendix B remains defined also at $\ell=0$. Set
 
 $$
 R=\lceil N^{1+\delta}\rceil,\quad H=2R+1,\quad
@@ -94,7 +94,7 @@ All tests are continuous of period one. Let $W=N^{1/(100d)}$. We claim uniformly
 
 $$
 \|h\|_2\ll W,\qquad
-\sum_{n\ne0}\frac{|\widehat h(n)|}{\sqrt{|n|}}\ll W\sqrt{\log N},
+\sum_{n\ne0}\frac{|\widehat h(n)|}{\sqrt{|n|}}\ll W\sqrt{1+\log N},
 \qquad
 \|h\|_\infty\ll N^2,\quad {\rm Lip}(h)\ll N^6. \tag{1}
 $$
@@ -107,7 +107,7 @@ $$
 \int_0^1 h_* \ll 1,\qquad \int_0^1 h_*^2\ll_\delta N^{2\delta}.
 $$
 
-Each nonconstant candidate for $h_*$ has derivative bounded by $\beta N q (N/q)^{\beta+1}\ll N^4$ by differentiating its length. The maximum has the same Lipschitz bound. Finally Cauchy–Schwarz and Parseval up to $|n|=N^{10}$ give the weighted sum in (1) there. Beyond this point the polynomial tests have no modes, and the height test has coefficients $\ll N^4/|n|$ by integration by parts. This proves (1).
+For fixed integers $(q,p)$ with $q\ge1$ the corresponding candidate for $h_*$ has derivative bounded by $\beta N q (N/q)^{\beta+1}\ll N^4$ by differentiating its length. Taking the supremum preserves this uniform Lipschitz bound, including at switches of the nearest integer. Finally Cauchy–Schwarz and Parseval up to $|n|=N^{10}$ give the weighted sum in (1) there. Beyond this point the polynomial tests have no modes, and the height test has coefficients $\ll N^4/|n|$ by integration by parts. This proves (1).
 
 Use all products $P(t,r)=\prod_{j\le d} h_j(t y_j)$, independently choosing a polynomial test or the height test at each index and optionally replacing each factor by its time reversal $h_j(-s)$. There are $O_d(N^{6d\delta})$ products. Write $\mu_j=\int_0^1 h_j$ and $m_P=\prod_j\mu_j$. Constants may depend on $d$ and a fixed integer $A\ge2$. In estimates involving $r$, take the product measure with factors $\rho(r_j)\,dr_j$, where $\rho$ is nonnegative, smooth, compactly supported, and at least one on $[0,A+1]$. Denote integration in this finite measure by $\mathbb E$.
 
@@ -144,7 +144,7 @@ $$
 2\sqrt{|nm|}f(t)f(s)\le |m|f(t)^2+|n|f(s)^2
 $$
 
-against $K$. This gives an upper bound $2\|f\|_{L^2(I)}^2/\sqrt{|nm|}$ for each kernel integral. Now $\|f\|_{L^2(I)}^2\ll |I|W^2$. Summing by (1) gives $O(|I|W^{2d}\log N)$ for the squared integral of each term. Cauchy–Schwarz over the $d$ terms proves (3), since $W^{2d}=N^{1/50}$.
+against $K$. This gives an upper bound $2\|f\|_{L^2(I)}^2/\sqrt{|nm|}$ for each kernel integral. Now $\|f\|_{L^2(I)}^2\ll |I|W^2$. Summing by (1) gives $O(|I|W^{2d}(1+\log N))$ for the squared integral of each term. Cauchy–Schwarz over the $d$ terms proves (3), since $W^{2d}=N^{1/50}$.
 
 ## 4. Uniformity and the rational lists
 

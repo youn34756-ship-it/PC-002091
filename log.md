@@ -1,5 +1,13 @@
 # Research log · PC-2091
 
+## Review of the explicit construction
+
+29 December 2026 UTC. Independent AI review of the explicit construction identified a small-scale issue in the written Fourier estimate. We now use the factor involving 1 + log N, specify the asymptotic range and justify the Lipschitz bound before taking the supremum. The underlying Lean estimates already used that factor.
+
+The review also prompted a finite-level statement. Condition (F) takes one finite word per level. No compatible infinite sequence is assumed. PCBoxes.allLevels proves that the construction satisfies it, PCBoxes.effective gives the uniform start k ≥ w max(H,A) for exclusion, and PCBoxes.directTest derives both conclusions directly. The supplementary document distinguishes a computable path from an arbitrary infinite sequence. The independent reviewer checked the revised statements again.
+
+The revision reused the compiled dependencies of the unchanged modules. The direct and Lake checks of the joint import agree on 675 base and 67 construction theorem reports. The printed definitions agree with statement.txt. The separate metric client and finite diagnostics passed. A local Lean kernel replay checked 2,114 declarations from 226 project modules over 36 external imports. These checks do not constitute an official verdict.
+
 ## Explicit family for 11521
 
 29 December 2026 UTC. The earlier revision below concerned the almost-everywhere theorem. The present extension addresses the option of supplying a concrete class in the [review of #11521](https://github.com/OpenRSI-Foundation/physics-commons/issues/11521#issuecomment-8165455972).

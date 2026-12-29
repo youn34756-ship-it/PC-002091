@@ -22,8 +22,8 @@ for src in family:
     code = src.read_text(encoding='utf-8')
     assert not forbidden.search(code), src
     extra.extend(re.findall(r'^theorem (\w+)', code, re.M))
-assert len(family) == 11 and len(set(extra)) == len(extra) == 64
-assert {'answer', 'family', 'oneExample', 'joint', 'distinct', 'good_ratios',
+assert len(family) == 11 and len(set(extra)) == len(extra) == 67
+assert {'allLevels', 'effective', 'directTest', 'answer', 'family', 'oneExample', 'joint', 'distinct', 'good_ratios',
         'integerCenters', 'clearFinite', 'freeFinite', 'badly', 'explicitResult', 'alternative'} <= set(extra)
 if sys.argv[1:] == ['--joint']:
     for src in family:
